@@ -172,7 +172,7 @@ function buildPreviewHtml(config) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(config.displayName || "Profile")} — GitHub Neo-Brutalism Preview</title>
+  <title>${esc(config.displayName || "Profile")} — GitHub Manga 2D Preview</title>
   <style>
     :root {
       --gh-bg: #ffffff;
@@ -232,9 +232,9 @@ function buildPreviewHtml(config) {
       font-size: 13px;
     }
     button.active {
-      background: #FFE600;
-      color: #111111;
-      border-color: #111111;
+      background: #FF2A4B;
+      color: #FFFFFF;
+      border-color: #FF2A4B;
     }
     .gh-shell {
       max-width: 1280px;
@@ -259,14 +259,14 @@ function buildPreviewHtml(config) {
       width: 100%;
       aspect-ratio: 1;
       border-radius: 50%;
-      border: 2.5px solid #D4D4D8;
-      background: linear-gradient(135deg, #18181F 0%, #272732 60%, #FFE600 130%);
+      border: 2.5px solid #FF2A4B;
+      background: linear-gradient(135deg, #0D0E13 0%, #1F1218 65%, #FF2A4B 130%);
       display: grid;
       place-items: center;
       font-size: 64px;
       font-weight: 900;
-      color: #FFE600;
-      box-shadow: 4px 4px 0 #2A2A35;
+      color: #FFFFFF;
+      box-shadow: 4px 4px 0 #232532;
       margin-bottom: 16px;
     }
     .sidebar-name { font-size: 22px; font-weight: 800; margin: 0; }
@@ -341,7 +341,7 @@ function buildPreviewHtml(config) {
 </head>
 <body>
   <header class="toolbar">
-    <div class="toolbar-title">NEO-BRUTALISM GITHUB PROFILE PREVIEW</div>
+    <div class="toolbar-title">MANGA 2D GITHUB PROFILE PREVIEW</div>
     <div class="controls">
       <button id="themeBtn" type="button">Switch to Dark Mode</button>
       <button id="viewportBtn" type="button">Mobile View (420px)</button>

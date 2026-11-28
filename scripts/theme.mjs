@@ -1,6 +1,5 @@
 /**
- * Theme tokens, XML escaping, typography measurement, and shared Neo-Brutalist SVG primitives.
- * Uses a disciplined Ink + Paper/Obsidian + Acid Yellow + Signal Red palette.
+ * Theme tokens, XML escaping, typography measurement, and Manga 2D Ink & Crimson SVG primitives.
  */
 
 export const FONT_SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
@@ -9,47 +8,51 @@ export const FONT_MONO = "'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberati
 export const THEMES = {
   light: {
     mode: "light",
-    paper: "#FFFDF7",
-    surfaceAlt: "#F4F1E8",
-    headerBg: "#F4F1E8",
+    paper: "#FFFFFF",
+    surfaceAlt: "#F4F4F5",
+    headerBg: "#F4F4F5",
     chipBg: "#FFFFFF",
     chipBorder: "#111111",
-    ink: "#111111",
-    muted: "#4B5563",
-    border: "#111111",
-    shadow: "#111111",
-    dotOpacity: "0.09",
-    kpiCardBg: "#FFFFFF",
+    ink: "#09090B",
+    muted: "#52525B",
+    border: "#09090B",
+    shadow: "#09090B",
+    dotOpacity: "0.11",
+    stripeOpacity: "0.07",
+    kpiCardBg: "#FAFAFA",
+    crimson: "#E60023",
+    crimsonText: "#FFFFFF",
+    accentSoft: "#FFE4E8",
+    barColors: ["#E60023", "#18181B", "#71717A", "#D4D4D8", "#A1A1AA"],
     accents: {
-      yellow: "#FFE600",
-      coral: "#FF4D4D",
-      mint: "#FFE600",
-      sky: "#111111",
-      lilac: "#FF4D4D",
-      cream: "#FFFDF7",
+      yellow: "#E60023",
+      coral: "#E60023",
+      cream: "#FFFFFF",
       slate: "#52525B"
     }
   },
   dark: {
     mode: "dark",
-    paper: "#141419",
-    surfaceAlt: "#1D1D24",
-    headerBg: "#1B1B22",
-    chipBg: "#1E1E26",
-    chipBorder: "#3A3A46",
-    ink: "#F4F4F0",
+    paper: "#0D0E13",
+    surfaceAlt: "#161720",
+    headerBg: "#14151D",
+    chipBg: "#181923",
+    chipBorder: "#323444",
+    ink: "#F4F4F5",
     muted: "#A1A1AA",
-    border: "#D4D4D8",
-    shadow: "#2A2A35",
-    dotOpacity: "0.10",
-    kpiCardBg: "#1A1A22",
+    border: "#E4E4E7",
+    shadow: "#232532",
+    dotOpacity: "0.09",
+    stripeOpacity: "0.08",
+    kpiCardBg: "#14151D",
+    crimson: "#FF2A4B",
+    crimsonText: "#FFFFFF",
+    accentSoft: "#2A1219",
+    barColors: ["#FF2A4B", "#F4F4F5", "#71717A", "#3F3F46", "#52525B"],
     accents: {
-      yellow: "#FFE600",
-      coral: "#FF4D4D",
-      mint: "#FFE600",
-      sky: "#F4F4F0",
-      lilac: "#FF4D4D",
-      cream: "#F4F4F0",
+      yellow: "#FF2A4B",
+      coral: "#FF2A4B",
+      cream: "#F4F4F5",
       slate: "#71717A"
     }
   }
@@ -65,16 +68,6 @@ export function esc(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
-}
-
-/**
- * Resolves a named accent color from the theme palette, or passes through valid hex colors.
- */
-export function resolveAccent(theme, accentKey = "yellow") {
-  if (typeof accentKey === "string" && accentKey.startsWith("#")) {
-    return accentKey;
-  }
-  return theme.accents[accentKey] || theme.accents.yellow;
 }
 
 /**
@@ -146,9 +139,9 @@ export function truncateToWidth(text, maxWidth, fontSize, opts = {}) {
 }
 
 /**
- * Renders a Neo-Brutalist card shell (hard unblurred offset shadow + crisp border box).
+ * Renders a Manga comic panel frame with crisp offset ink plate.
  */
-export function brutalistBox({
+export function mangaPanel({
   x,
   y,
   w,
@@ -157,13 +150,26 @@ export function brutalistBox({
   stroke,
   shadow,
   strokeWidth = 2.5,
-  shadowOffset = 6,
-  rx = 3
+  shadowOffset = 5
 }) {
   return [
-    `<rect x="${x + shadowOffset}" y="${y + shadowOffset}" width="${w}" height="${h}" rx="${rx}" fill="${shadow}" />`,
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" />`
+    `<rect x="${x + shadowOffset}" y="${y + shadowOffset}" width="${w}" height="${h}" fill="${shadow}" />`,
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" />`
   ].join("\n  ");
+}
+
+/**
+ * Returns a chamfered polygon points string (top-right and bottom-left manga corner cuts).
+ */
+export function chamferPoints(x, y, w, h, cut = 8) {
+  return [
+    `${x},${y}`,
+    `${x + w - cut},${y}`,
+    `${x + w},${y + cut}`,
+    `${x + w},${y + h}`,
+    `${x + cut},${y + h}`,
+    `${x},${y + h - cut}`
+  ].join(" ");
 }
 
 /**
@@ -175,7 +181,7 @@ export function measurePillWidth(label, { fontSize = 12, padX = 12, mono = true,
 }
 
 /**
- * Renders a crisp Neo-Brutalist pill or chip with optional hard shadow.
+ * Renders a crisp Manga badge/tag with optional chamfered corners.
  */
 export function pill({
   x,
@@ -183,32 +189,30 @@ export function pill({
   label,
   fill,
   stroke = "#111111",
-  shadow = "#111111",
   textColor = "#111111",
-  fontSize = 12,
-  h = 28,
-  padX = 12,
-  shadowOffset = 0,
+  fontSize = 11.5,
+  h = 26,
+  padX = 10,
   strokeWidth = 1.5,
   mono = true,
   bold = true,
-  minWidth = 36
+  minWidth = 36,
+  chamfer = 0
 }) {
   const w = measurePillWidth(label, { fontSize, padX, mono, bold, minWidth });
   const fontFamily = mono ? FONT_MONO : FONT_SANS;
   const textY = Math.round(y + h / 2 + fontSize * 0.35);
 
-  const shadowRect = shadowOffset > 0
-    ? `<rect x="${x + shadowOffset}" y="${y + shadowOffset}" width="${w}" height="${h}" rx="2" fill="${shadow}" />`
-    : "";
+  const shape = chamfer > 0
+    ? `<polygon points="${chamferPoints(x, y, w, h, chamfer)}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" />`
+    : `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" />`;
 
   return {
     width: w,
     svg: [
-      shadowRect,
-      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" />`,
+      shape,
       `<text x="${x + w / 2}" y="${textY}" text-anchor="middle" font-family="${fontFamily}" font-size="${fontSize}" font-weight="${bold ? 800 : 600}" fill="${textColor}">${esc(label)}</text>`
-    ].filter(Boolean).join("\n  ")
+    ].join("\n  ")
   };
 }
 

@@ -4,10 +4,11 @@
   
   
   
-  <rect x="7" y="7" width="193" height="38" rx="3" fill="#2A2A35" />
-  <rect x="3" y="3" width="193" height="38" rx="3" fill="#141419" stroke="#D4D4D8" stroke-width="2" />
-  <rect x="16" y="16" width="10" height="10" rx="1" fill="#FFE600" stroke="#111111" stroke-width="1.5" />
-  <text x="38" y="26" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="900" fill="#F4F4F0">NEURA CDN</text>
-  <text x="182" y="26" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#F4F4F0">↗</text>
+  <polygon points="7,7 191,7 200,16 200,45 16,45 7,36" fill="#232532" />
+  <polygon points="3,3 187,3 196,12 196,41 12,41 3,32" fill="#0D0E13" stroke="#E4E4E7" stroke-width="2" />
+  
+  <g transform="translate(16, 14)"><circle cx="8" cy="8" r="6" fill="none" stroke="#FF2A4B" stroke-width="2"/><path d="M2 8h12M8 2c2.2 2.2 2.2 9.8 0 12M8 2c-2.2 2.2-2.2 9.8 0 12" fill="none" stroke="#FF2A4B" stroke-width="1.8"/></g>
+  <text x="40" y="26" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="900" fill="#F4F4F5">NEURA CDN</text>
+  <text x="180" y="26" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#FF2A4B">↗</text>
   
 </svg>

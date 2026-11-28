@@ -1,69 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="238" viewBox="0 0 880 238" role="img" aria-label="GitHub Telemetry and Language Breakdown">
-  <title>GitHub Telemetry and Language Breakdown</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="240" viewBox="0 0 880 240" role="img" aria-label="GitHub Combat Telemetry and Language Breakdown">
+  <title>GitHub Combat Telemetry and Language Breakdown</title>
+  <defs>
   
+    <clipPath id="langBarClip">
+      <rect x="28" y="156" width="816" height="20" />
+    </clipPath>
   
+  </defs>
+  <style>
   
-  <rect x="12" y="12" width="860" height="222" rx="3" fill="#111111" />
-  <rect x="6" y="6" width="860" height="222" rx="3" fill="#FFFDF7" stroke="#111111" stroke-width="2.5" />
-  <rect x="6" y="6" width="860" height="40" rx="2" fill="#F4F1E8" stroke="#111111" stroke-width="2.5" />
-  <rect x="24" y="16" width="24" height="20" rx="2" fill="#FFE600" stroke="#111111" stroke-width="1.5" />
-  <text x="36" y="30" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="900" fill="#111111">03</text>
-  <text x="58" y="31" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="900" fill="#111111">TELEMETRY &amp; OUTPUT</text>
-  <rect x="777" y="14" width="71" height="24" rx="2" fill="#FFE600" stroke="#111111" stroke-width="1.5" />
-  <text x="812.5" y="30" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#111111">@yashk40</text>
+    @keyframes barShimmer {
+      0% { transform: translateX(-180px); opacity: 0; }
+      40% { opacity: 0.28; }
+      60% { opacity: 0.28; }
+      100% { transform: translateX(840px); opacity: 0; }
+    }
+    .bar-pulse { animation: barShimmer 4.2s ease-in-out infinite; }
+  
+  </style>
+  
+  <rect x="11" y="11" width="860" height="224" fill="#09090B" />
+  <rect x="6" y="6" width="860" height="224" fill="#FFFFFF" stroke="#09090B" stroke-width="2.5" />
+  <rect x="6" y="6" width="860" height="40" fill="#F4F4F5" stroke="#09090B" stroke-width="2.5" />
+  <polygon points="24,16 46,16 50,20 50,36 28,36 24,32" fill="#E60023" />
+  <text x="37" y="30" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="900" fill="#FFFFFF">03</text>
+  <text x="60" y="31" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="900" fill="#09090B">COMBAT TELEMETRY</text>
+  <polygon points="777,14 843,14 848,19 848,38 782,38 777,33" fill="#E60023" stroke="#E60023" stroke-width="1.5" />
+  <text x="812.5" y="30" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">@yashk40</text>
 
   
-      <rect x="28" y="62" width="192" height="76" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-      <rect x="28" y="62" width="192" height="6" fill="#FFE600" />
-      <text x="42" y="104" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#111111">17</text>
-      <text x="42" y="124" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#4B5563">PUBLIC REPOS</text>
+      <polygon points="28,62 212,62 220,70 220,138 36,138 28,130" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
+      <rect x="28" y="62" width="184" height="5" fill="#E60023" />
+      <text x="42" y="104" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#09090B">17</text>
+      <text x="42" y="124" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#52525B">PUBLIC REPOS</text>
     
   
-      <rect x="236" y="62" width="192" height="76" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-      <rect x="236" y="62" width="192" height="6" fill="#FF4D4D" />
-      <text x="250" y="104" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#111111">3</text>
-      <text x="250" y="124" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#4B5563">TOTAL STARS</text>
+      <polygon points="236,62 420,62 428,70 428,138 244,138 236,130" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
+      <rect x="236" y="62" width="184" height="5" fill="#09090B" />
+      <text x="250" y="104" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#09090B">3</text>
+      <text x="250" y="124" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#52525B">TOTAL STARS</text>
     
   
-      <rect x="444" y="62" width="192" height="76" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-      <rect x="444" y="62" width="192" height="6" fill="#111111" />
-      <text x="458" y="104" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#111111">1</text>
-      <text x="458" y="124" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#4B5563">FOLLOWERS</text>
+      <polygon points="444,62 628,62 636,70 636,138 452,138 444,130" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
+      <rect x="444" y="62" width="184" height="5" fill="#E60023" />
+      <text x="458" y="104" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#09090B">1</text>
+      <text x="458" y="124" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#52525B">FOLLOWERS</text>
     
   
-      <rect x="652" y="62" width="192" height="76" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-      <rect x="652" y="62" width="192" height="6" fill="#52525B" />
-      <text x="666" y="104" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#111111">16+ LIVE</text>
-      <text x="666" y="124" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#4B5563">SHIP SCORE</text>
+      <polygon points="652,62 836,62 844,70 844,138 660,138 652,130" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
+      <rect x="652" y="62" width="184" height="5" fill="#52525B" />
+      <text x="666" y="104" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#09090B">16+ LIVE</text>
+      <text x="666" y="124" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="800" fill="#52525B">SHIP SCORE</text>
     
 
-  <g>
-    <rect x="28" y="156" width="726" height="20" fill="#FFE600" />
+  <g clip-path="url(#langBarClip)">
+    <rect x="28" y="156" width="726" height="20" fill="#E60023" />
     
-    <rect x="754" y="156" width="49" height="20" fill="#FF4D4D" />
-    <line x1="754" y1="156" x2="754" y2="176" stroke="#FFFDF7" stroke-width="2" />
-    <rect x="803" y="156" width="33" height="20" fill="#111111" />
-    <line x1="803" y1="156" x2="803" y2="176" stroke="#FFFDF7" stroke-width="2" />
-    <rect x="836" y="156" width="8" height="20" fill="#52525B" />
-    <line x1="836" y1="156" x2="836" y2="176" stroke="#FFFDF7" stroke-width="2" />
-    <rect x="28" y="156" width="816" height="20" fill="none" stroke="#111111" stroke-width="1.5" />
+    <rect x="754" y="156" width="49" height="20" fill="#18181B" />
+    <line x1="754" y1="156" x2="754" y2="176" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="803" y="156" width="33" height="20" fill="#71717A" />
+    <line x1="803" y1="156" x2="803" y2="176" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="836" y="156" width="8" height="20" fill="#D4D4D8" />
+    <line x1="836" y1="156" x2="836" y2="176" stroke="#FFFFFF" stroke-width="2" />
+    <polygon class="bar-pulse" points="28,156 128,156 108,176 8,176" fill="#FFFFFF" />
   </g>
+  <rect x="28" y="156" width="816" height="20" fill="none" stroke="#111111" stroke-width="1.5" />
   
-      <rect x="28" y="190" width="11" height="11" fill="#FFE600" stroke="#111111" stroke-width="1.5" />
-      <text x="46" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">JavaScript 89%</text>
+      <rect x="28" y="190" width="11" height="11" fill="#E60023" stroke="#111111" stroke-width="1.5" />
+      <text x="46" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#09090B">JavaScript 89%</text>
     
   
-      <rect x="232" y="190" width="11" height="11" fill="#FF4D4D" stroke="#111111" stroke-width="1.5" />
-      <text x="250" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">HTML 6%</text>
+      <rect x="232" y="190" width="11" height="11" fill="#18181B" stroke="#111111" stroke-width="1.5" />
+      <text x="250" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#09090B">HTML 6%</text>
     
   
-      <rect x="436" y="190" width="11" height="11" fill="#111111" stroke="#111111" stroke-width="1.5" />
-      <text x="454" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">TypeScript 4%</text>
+      <rect x="436" y="190" width="11" height="11" fill="#71717A" stroke="#111111" stroke-width="1.5" />
+      <text x="454" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#09090B">TypeScript 4%</text>
     
   
-      <rect x="640" y="190" width="11" height="11" fill="#52525B" stroke="#111111" stroke-width="1.5" />
-      <text x="658" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">Other 1%</text>
+      <rect x="640" y="190" width="11" height="11" fill="#D4D4D8" stroke="#111111" stroke-width="1.5" />
+      <text x="658" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#09090B">Other 1%</text>
     
   
 </svg>

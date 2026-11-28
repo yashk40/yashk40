@@ -1,9 +1,10 @@
 import {
   FONT_MONO,
   FONT_SANS,
-  brutalistBox,
+  chamferPoints,
   esc,
   estimateTextWidth,
+  mangaPanel,
   measurePillWidth,
   pill,
   socialIcon,
@@ -13,67 +14,168 @@ import {
 } from "./theme.mjs";
 
 /**
- * Generates a refined, editorial Neo-Brutalist Hero Banner SVG (880 x 244).
+ * Generates an animated 2D Manga Panel Hero Banner SVG (880 x 272).
+ * Features split comic panel geometry, halftone screentone, animated speedlines,
+ * kinetic crimson katana slash, 2D stylized anime coder crest, and drifting embers/petals.
  */
 export function renderHero(config, theme) {
   const width = 880;
-  const height = 244;
+  const height = 272;
   const boxX = 6;
   const boxY = 6;
   const boxW = 860;
-  const boxH = 224;
+  const boxH = 252;
 
-  const yellow = theme.accents.yellow;
-  const red = theme.accents.coral;
-
-  const statusText = String(config.status || "SHIPPING DAILY").toUpperCase();
-  const statusW = measurePillWidth(statusText, { fontSize: 11, padX: 16, mono: true, bold: true, minWidth: 110 }) + 12;
-  const statusX = boxX + boxW - statusW - 22;
-  const statusY = boxY + 22;
-
+  const crimson = theme.crimson;
   const handleLabel = config.handle || `@${config.username || "dev"}`;
-  const handlePill = pill({
-    x: boxX + 26,
-    y: statusY,
-    label: handleLabel,
-    fill: yellow,
-    stroke: "#111111",
-    textColor: "#111111",
-    fontSize: 11.5,
-    h: 26,
-    padX: 11,
-    strokeWidth: 2
+  const statusText = String(config.status || "SHIPPING DAILY").toUpperCase();
+
+  const chPill = pill({
+    x: boxX + 24,
+    y: boxY + 20,
+    label: `CH.01 // ${handleLabel.toUpperCase()}`,
+    fill: crimson,
+    stroke: crimson,
+    textColor: "#FFFFFF",
+    fontSize: 11,
+    h: 24,
+    padX: 10,
+    strokeWidth: 1.5,
+    chamfer: 5
   });
 
+  const statusW = measurePillWidth(statusText, { fontSize: 10.5, padX: 15, mono: true, bold: true, minWidth: 110 }) + 10;
+  const statusX = boxX + 24 + chPill.width + 10;
+  const statusY = boxY + 20;
+
   const rawHeading = `HEY, I'M ${String(config.displayName || "DEV.").toUpperCase()}`;
-  const maxHeroW = 680;
+  const maxHeroW = 550;
   let heroFontSize = 48;
   while (heroFontSize > 28 && estimateTextWidth(rawHeading, heroFontSize, { bold: true }) > maxHeroW) {
     heroFontSize -= 2;
   }
   const heading = truncateToWidth(rawHeading, maxHeroW, heroFontSize, { bold: true });
 
-  const tagline = truncateToWidth(config.tagline || "Full-Stack Builder", 760, 17, { mono: true, bold: true });
+  const tagline = truncateToWidth(config.tagline || "Full-Stack Builder", 560, 16, { mono: true, bold: true });
   const bioInput = Array.isArray(config.bio) ? config.bio : [String(config.bio || "")];
-  const bioLine1 = truncateToWidth(bioInput[0] || "", 760, 14);
-  const bioLine2 = truncateToWidth(bioInput[1] || "", 760, 14);
+  const bioLine1 = truncateToWidth(bioInput[0] || "", 560, 13.5);
+  const bioLine2 = truncateToWidth(bioInput[1] || "", 560, 13.5);
 
   const defs = `
-    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.2" fill="${theme.ink}" fill-opacity="${theme.dotOpacity}" />
+    <pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="${theme.ink}" fill-opacity="${theme.dotOpacity}" />
     </pattern>
+    <pattern id="mangaHatch" width="8" height="8" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="${theme.ink}" stroke-opacity="${theme.stripeOpacity}" stroke-width="2" />
+    </pattern>
+    <clipPath id="rightMangaPanel">
+      <polygon points="622,${boxY} ${boxX + boxW},${boxY} ${boxX + boxW},${boxY + boxH} 574,${boxY + boxH}" />
+    </clipPath>
+    <clipPath id="heroFrameClip">
+      <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" />
+    </clipPath>
   `;
 
   const style = `
     @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
     }
-    .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+    @keyframes slashTravel {
+      0% { stroke-dashoffset: 260; opacity: 0.2; }
+      45% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -260; opacity: 0.2; }
+    }
+    @keyframes floatOne {
+      0% { transform: translate(0px, 0px) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.85; }
+      100% { transform: translate(-55px, 190px) rotate(120deg); opacity: 0; }
+    }
+    @keyframes floatTwo {
+      0% { transform: translate(0px, 0px) rotate(15deg); opacity: 0; }
+      25% { opacity: 0.8; }
+      80% { opacity: 0.75; }
+      100% { transform: translate(-70px, 185px) rotate(-100deg); opacity: 0; }
+    }
+    @keyframes visorGlow {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+    @keyframes speedFade {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.65; }
+    }
+    @keyframes bobFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .pulse-dot { transform-origin: ${statusX + 13}px ${statusY + 12}px; animation: pulseDot 1.8s ease-in-out infinite; }
+    .katana-slash { stroke-dasharray: 120 200; animation: slashTravel 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .petal-1 { animation: floatOne 5.6s linear infinite; }
+    .petal-2 { animation: floatTwo 6.8s linear 1.8s infinite; }
+    .petal-3 { animation: floatOne 7.4s linear 3.2s infinite; }
+    .speed-lines { animation: speedFade 2.8s ease-in-out infinite; }
+    .coder-bob { animation: bobFloat 3.2s ease-in-out infinite; }
+    .visor-glow { animation: visorGlow 2s ease-in-out infinite; }
+  `;
+
+  // Stylized 2D anime silhouette / cyber-manga coder character inside the right slanted panel
+  const mangaArt = `
+    <g clip-path="url(#rightMangaPanel)">
+      <rect x="570" y="${boxY}" width="300" height="${boxH}" fill="${theme.surfaceAlt}" />
+      <rect x="570" y="${boxY}" width="300" height="${boxH}" fill="url(#mangaHatch)" />
+
+      <!-- Crimson Manga Sunburst Disc -->
+      <circle cx="754" cy="126" r="76" fill="${crimson}" fill-opacity="0.92" stroke="${theme.ink}" stroke-width="2.5" />
+      <circle cx="754" cy="126" r="88" fill="none" stroke="${crimson}" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 5" />
+
+      <!-- Manga Speedlines radiating from sun -->
+      <g class="speed-lines" stroke="${theme.ink}" stroke-width="1.6" stroke-linecap="round">
+        <line x1="600" y1="30" x2="670" y2="72" />
+        <line x1="585" y1="88" x2="652" y2="104" />
+        <line x1="580" y1="158" x2="655" y2="146" />
+        <line x1="590" y1="224" x2="665" y2="188" />
+        <line x1="846" y1="26" x2="804" y2="66" />
+        <line x1="856" y1="222" x2="812" y2="188" />
+      </g>
+
+      <!-- 2D Vector Stylized Anime Hoodie Coder -->
+      <g transform="translate(684, 52)">
+        <g class="coder-bob">
+        <!-- Shoulders / Hoodie -->
+        <path d="M12 206 C14 152, 34 134, 70 134 C106 134, 126 152, 128 206 Z" fill="#18181F" stroke="${theme.mode === "dark" ? "#F4F4F5" : "#09090B"}" stroke-width="2.5" />
+        <path d="M48 134 L70 162 L92 134" fill="none" stroke="${crimson}" stroke-width="2.5" stroke-linejoin="miter" />
+        <!-- Neck + Head -->
+        <rect x="61" y="114" width="18" height="22" fill="#E4E4E7" stroke="#09090B" stroke-width="2" />
+        <!-- Anime Spiky Hair Back -->
+        <path d="M36 74 L24 54 L44 50 L40 24 L62 34 L76 14 L88 34 L110 24 L104 52 L120 62 L106 78 Z" fill="#09090B" stroke="${theme.mode === "dark" ? "#F4F4F5" : "#09090B"}" stroke-width="2" stroke-linejoin="miter" />
+        <!-- Face -->
+        <path d="M44 64 L96 64 L94 98 L70 118 L46 98 Z" fill="#FAFAFA" stroke="#09090B" stroke-width="2.2" stroke-linejoin="miter" />
+        <!-- Front Bangs -->
+        <path d="M42 64 L54 44 L66 66 L76 46 L86 68 L98 54 L96 72 L78 58 L66 74 L52 58 Z" fill="#09090B" />
+        <!-- Glowing Crimson Visor Glasses -->
+        <polygon class="visor-glow" points="48,77 93,74 91,87 74,87 70,82 66,87 50,87" fill="${crimson}" stroke="#09090B" stroke-width="2" />
+        <line x1="55" y1="79" x2="64" y2="85" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5" />
+        <!-- Headphones -->
+        <rect x="36" y="64" width="9" height="26" rx="2" fill="#27272A" stroke="#F4F4F5" stroke-width="1.5" />
+        <rect x="95" y="64" width="9" height="26" rx="2" fill="#27272A" stroke="#F4F4F5" stroke-width="1.5" />
+        </g>
+      </g>
+
+      <!-- Drifting 2D Sakura / Manga Petals -->
+      <path class="petal-1" d="M710 24 Q718 20 720 28 Q712 32 710 24 Z" fill="#FFFFFF" stroke="${crimson}" stroke-width="1.2" />
+      <path class="petal-2" d="M810 18 Q818 14 820 22 Q812 26 810 18 Z" fill="${crimson}" stroke="#FFFFFF" stroke-width="1" />
+      <path class="petal-3" d="M660 32 Q668 28 670 36 Q662 40 660 32 Z" fill="#FFFFFF" stroke="#09090B" stroke-width="1" />
+
+      <!-- Vertical Manga Volume Stamp -->
+      <rect x="822" y="22" width="24" height="82" fill="#09090B" stroke="#F4F4F5" stroke-width="1.5" />
+      <text x="834" y="63" text-anchor="middle" font-family="${FONT_MONO}" font-size="10" font-weight="900" fill="#FFFFFF" transform="rotate(90 834 63)">VOL.01</text>
+    </g>
   `;
 
   const body = `
-  ${brutalistBox({
+  ${mangaPanel({
     x: boxX,
     y: boxY,
     w: boxW,
@@ -82,38 +184,44 @@ export function renderHero(config, theme) {
     stroke: theme.border,
     shadow: theme.shadow,
     strokeWidth: 2.5,
-    shadowOffset: 6,
-    rx: 3
+    shadowOffset: 6
   })}
 
-  <rect x="${boxX + 2}" y="${boxY + 2}" width="${boxW - 4}" height="${boxH - 12}" fill="url(#dotGrid)" />
+  <g clip-path="url(#heroFrameClip)">
+    <!-- Halftone screentone background on left main panel -->
+    <rect x="${boxX + 2}" y="${boxY + 2}" width="625" height="${boxH - 4}" fill="url(#halftone)" />
 
-  <!-- Top metadata bar -->
-  ${handlePill.svg}
-  <text x="${boxX + 26 + handlePill.width + 14}" y="${statusY + 17}" font-family="${FONT_MONO}" font-size="11.5" font-weight="700" fill="${theme.muted}">// FULL-STACK ENGINEER</text>
+    ${mangaArt}
 
-  <!-- Right live status badge -->
-  <rect x="${statusX}" y="${statusY}" width="${statusW}" height="26" rx="2" fill="${theme.surfaceAlt}" stroke="${theme.chipBorder}" stroke-width="1.5" />
-  <circle class="pulse-dot" cx="${statusX + 14}" cy="${statusY + 13}" r="4" fill="#22C55E" />
-  <text x="${statusX + 25}" y="${statusY + 17}" font-family="${FONT_MONO}" font-size="11" font-weight="800" fill="${theme.ink}">${esc(statusText)}</text>
+    <!-- Diagonal Manga Gutter Divider + Animated Crimson Slash -->
+    <line x1="622" y1="${boxY}" x2="574" y2="${boxY + boxH}" stroke="${theme.border}" stroke-width="3.5" />
+    <line class="katana-slash" x1="622" y1="${boxY}" x2="574" y2="${boxY + boxH}" stroke="${crimson}" stroke-width="4" stroke-linecap="round" />
 
-  <!-- Headline -->
-  <text x="${boxX + 26}" y="${boxY + 108}" font-family="${FONT_SANS}" font-size="${heroFontSize}" font-weight="900" letter-spacing="-1.2" fill="${theme.ink}">${esc(heading)}</text>
+    <!-- Top Chapter and Status Bar -->
+    ${chPill.svg}
+    <rect x="${statusX}" y="${statusY}" width="${statusW}" height="24" fill="${theme.surfaceAlt}" stroke="${theme.chipBorder}" stroke-width="1.5" />
+    <circle class="pulse-dot" cx="${statusX + 13}" cy="${statusY + 12}" r="4" fill="${crimson}" />
+    <text x="${statusX + 24}" y="${statusY + 16}" font-family="${FONT_MONO}" font-size="10.5" font-weight="800" fill="${theme.ink}">${esc(statusText)}</text>
 
-  <!-- Role and Bio -->
-  <text x="${boxX + 26}" y="${boxY + 142}" font-family="${FONT_MONO}" font-size="16.5" font-weight="800" fill="${theme.mode === "dark" ? yellow : theme.ink}">${esc(tagline)}</text>
-  <text x="${boxX + 26}" y="${boxY + 170}" font-family="${FONT_SANS}" font-size="14" font-weight="600" fill="${theme.muted}">${esc(bioLine1)}</text>
-  ${bioLine2 ? `<text x="${boxX + 26}" y="${boxY + 191}" font-family="${FONT_SANS}" font-size="14" font-weight="600" fill="${theme.muted}">${esc(bioLine2)}</text>` : ""}
+    <!-- Bold Hero Display Name with Crimson Drop Highlight -->
+    <text x="${boxX + 27}" y="${boxY + 114}" font-family="${FONT_SANS}" font-size="${heroFontSize}" font-weight="900" letter-spacing="-1.2" fill="${crimson}">${esc(heading)}</text>
+    <text x="${boxX + 24}" y="${boxY + 111}" font-family="${FONT_SANS}" font-size="${heroFontSize}" font-weight="900" letter-spacing="-1.2" fill="${theme.ink}">${esc(heading)}</text>
 
-  <!-- Bottom split accent bar (Yellow + Red) -->
-  <rect x="${boxX}" y="${boxY + boxH - 9}" width="${Math.round(boxW * 0.72)}" height="9" fill="${yellow}" stroke="${theme.border}" stroke-width="1.5" />
-  <rect x="${boxX + Math.round(boxW * 0.72)}" y="${boxY + boxH - 9}" width="${boxW - Math.round(boxW * 0.72)}" height="9" fill="${red}" stroke="${theme.border}" stroke-width="1.5" />
+    <!-- Tagline and Bio -->
+    <rect x="${boxX + 24}" y="${boxY + 128}" width="4" height="22" fill="${crimson}" />
+    <text x="${boxX + 36}" y="${boxY + 144}" font-family="${FONT_MONO}" font-size="15.5" font-weight="800" fill="${theme.ink}">${esc(tagline)}</text>
+    <text x="${boxX + 24}" y="${boxY + 178}" font-family="${FONT_SANS}" font-size="13.5" font-weight="600" fill="${theme.muted}">${esc(bioLine1)}</text>
+    ${bioLine2 ? `<text x="${boxX + 24}" y="${boxY + 199}" font-family="${FONT_SANS}" font-size="13.5" font-weight="600" fill="${theme.muted}">${esc(bioLine2)}</text>` : ""}
+
+    <!-- Subtle bottom manga footer metadata -->
+    <text x="${boxX + 24}" y="${boxY + 234}" font-family="${FONT_MONO}" font-size="10" font-weight="800" fill="${crimson}">ARC // FULL-STACK • WEBRTC • PYTHON • CLOUD</text>
+  </g>
   `;
 
   return svgDocument({
     width,
     height,
-    title: `${config.displayName || "Profile"} Neo-Brutalist Hero Banner`,
+    title: `${config.displayName || "Profile"} Manga 2D Hero Banner`,
     defs,
     style,
     body
@@ -121,40 +229,60 @@ export function renderHero(config, theme) {
 }
 
 /**
- * Generates an individual clickable Social CTA Button SVG (206 x 50).
- * Primary GitHub button uses Acid Yellow; companion buttons use cohesive monochrome + accent dot.
+ * Generates an animated chamfered Manga Action Link Button SVG (206 x 50).
  */
 export function renderSocialButton(social, theme) {
   const width = 206;
   const height = 50;
   const isPrimary = social.id === "github";
-  const isHighlight = social.id === "meetio";
+  const crimson = theme.crimson;
 
-  const fill = isPrimary
-    ? theme.accents.yellow
-    : theme.paper;
-  const textColor = isPrimary ? "#111111" : theme.ink;
-  const dotColor = isHighlight ? theme.accents.coral : theme.accents.yellow;
+  const fill = isPrimary ? crimson : theme.paper;
+  const textColor = isPrimary ? "#FFFFFF" : theme.ink;
+  const iconColor = isPrimary ? "#FFFFFF" : crimson;
   const label = truncateToWidth(String(social.label || "LINK").toUpperCase(), 114, 12, { mono: true, bold: true });
 
+  const style = isPrimary
+    ? `
+      @keyframes sheenMove {
+        0% { transform: translateX(-80px); opacity: 0; }
+        30% { opacity: 0.35; }
+        70% { opacity: 0.35; }
+        100% { transform: translateX(220px); opacity: 0; }
+      }
+      .btn-sheen { animation: sheenMove 3.2s ease-in-out infinite; }
+    `
+    : "";
+
+  const defs = isPrimary
+    ? `<clipPath id="btnClip"><polygon points="${chamferPoints(3, 3, 193, 38, 9)}" /></clipPath>`
+    : "";
+
+  const sheenMarkup = isPrimary
+    ? `<g clip-path="url(#btnClip)"><polygon class="btn-sheen" points="0,3 28,3 10,41 -18,41" fill="#FFFFFF" /></g>`
+    : "";
+
   const body = `
-  <rect x="7" y="7" width="193" height="38" rx="3" fill="${theme.shadow}" />
-  <rect x="3" y="3" width="193" height="38" rx="3" fill="${fill}" stroke="${theme.border}" stroke-width="2" />
-  ${isPrimary ? socialIcon(social.icon, 16, 14, "#111111") : `<rect x="16" y="16" width="10" height="10" rx="1" fill="${dotColor}" stroke="#111111" stroke-width="1.5" />`}
-  <text x="38" y="26" font-family="${FONT_MONO}" font-size="12" font-weight="900" fill="${textColor}">${esc(label)}</text>
-  <text x="182" y="26" text-anchor="end" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="${textColor}">↗</text>
+  <polygon points="${chamferPoints(7, 7, 193, 38, 9)}" fill="${theme.shadow}" />
+  <polygon points="${chamferPoints(3, 3, 193, 38, 9)}" fill="${fill}" stroke="${isPrimary ? crimson : theme.border}" stroke-width="2" />
+  ${sheenMarkup}
+  ${socialIcon(social.icon, 16, 14, iconColor)}
+  <text x="40" y="26" font-family="${FONT_MONO}" font-size="12" font-weight="900" fill="${textColor}">${esc(label)}</text>
+  <text x="180" y="26" text-anchor="end" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="${isPrimary ? "#FFFFFF" : crimson}">↗</text>
   `;
 
   return svgDocument({
     width,
     height,
     title: `${social.label} Link Button`,
+    defs,
+    style,
     body
   });
 }
 
 /**
- * Generates a compact, disciplined Tech Stack Grid SVG ("01 // TECH STACK").
+ * Generates the Manga Power Loadout Tech Stack SVG ("01 // TECH STACK").
  */
 export function renderStack(config, theme) {
   const width = 880;
@@ -163,18 +291,21 @@ export function renderStack(config, theme) {
   const boxY = 6;
   const boxW = 860;
 
-  const headerLabel = "CORE STACK";
+  const crimson = theme.crimson;
+  const headerLabel = "CORE ARSENAL";
   const headerPillW = measurePillWidth(headerLabel, { fontSize: 10.5, padX: 10, mono: true, bold: true });
   const headerPill = pill({
     x: boxX + boxW - headerPillW - 18,
     y: boxY + 8,
     label: headerLabel,
-    fill: theme.accents.yellow,
-    stroke: "#111111",
+    fill: crimson,
+    stroke: crimson,
+    textColor: "#FFFFFF",
     fontSize: 10.5,
     h: 24,
     padX: 10,
-    strokeWidth: 1.5
+    strokeWidth: 1.5,
+    chamfer: 5
   });
 
   const catBoxW = 134;
@@ -186,12 +317,10 @@ export function renderStack(config, theme) {
   const rowsMarkup = rows.map((group, idx) => {
     const rowY = currentY;
     const catLabel = truncateToWidth(String(group.category || "STACK").toUpperCase(), catBoxW - 12, 10.5, { mono: true, bold: true });
-    const catFill = idx === 0
-      ? theme.accents.yellow
-      : idx === 1
-        ? theme.accents.coral
-        : (theme.mode === "dark" ? "#272732" : "#111111");
-    const catText = (idx === 0 || idx === 1) ? "#111111" : "#FFFDF7";
+    const isCrimsonCat = idx === 0;
+    const catFill = isCrimsonCat ? crimson : theme.surfaceAlt;
+    const catStroke = isCrimsonCat ? crimson : theme.border;
+    const catText = isCrimsonCat ? "#FFFFFF" : theme.ink;
 
     let cursorX = startX;
     let chipY = rowY;
@@ -215,11 +344,11 @@ export function renderStack(config, theme) {
         fontSize: 11.5,
         h: 27,
         padX: 10,
-        shadowOffset: 0,
         strokeWidth: 1.5,
         mono: true,
         bold: true,
-        minWidth: 36
+        minWidth: 36,
+        chamfer: 4
       });
       chipMarkup.push(chip.svg);
       cursorX += chip.width + 8;
@@ -227,12 +356,12 @@ export function renderStack(config, theme) {
 
     const rowHeight = Math.max(36, linesUsed * chipLineH + 4);
     const divider = idx < rows.length - 1
-      ? `<line x1="${boxX + 18}" y1="${rowY + rowHeight - 2}" x2="${boxX + boxW - 18}" y2="${rowY + rowHeight - 2}" stroke="${theme.ink}" stroke-opacity="0.10" stroke-width="1" />`
+      ? `<line x1="${boxX + 18}" y1="${rowY + rowHeight - 2}" x2="${boxX + boxW - 18}" y2="${rowY + rowHeight - 2}" stroke="${theme.ink}" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 3" />`
       : "";
     currentY += rowHeight + 6;
 
     return `
-      <rect x="${boxX + 18}" y="${rowY}" width="${catBoxW}" height="27" rx="2" fill="${catFill}" stroke="${idx < 2 ? "#111111" : theme.border}" stroke-width="1.5" />
+      <polygon points="${chamferPoints(boxX + 18, rowY, catBoxW, 27, 5)}" fill="${catFill}" stroke="${catStroke}" stroke-width="1.5" />
       <text x="${boxX + 18 + catBoxW / 2}" y="${rowY + 18}" text-anchor="middle" font-family="${FONT_MONO}" font-size="10.5" font-weight="900" fill="${catText}">${esc(catLabel)}</text>
       ${chipMarkup.join("\n      ")}
       ${divider}
@@ -242,8 +371,14 @@ export function renderStack(config, theme) {
   const boxH = Math.max(100, currentY - boxY + 4);
   const height = boxH + 18;
 
+  const defs = `
+    <pattern id="stackHatch" width="8" height="8" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="${theme.ink}" stroke-opacity="${theme.stripeOpacity}" stroke-width="2" />
+    </pattern>
+  `;
+
   const body = `
-  ${brutalistBox({
+  ${mangaPanel({
     x: boxX,
     y: boxY,
     w: boxW,
@@ -252,13 +387,13 @@ export function renderStack(config, theme) {
     stroke: theme.border,
     shadow: theme.shadow,
     strokeWidth: 2.5,
-    shadowOffset: 6,
-    rx: 3
+    shadowOffset: 5
   })}
-  <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" rx="2" fill="${theme.headerBg}" stroke="${theme.border}" stroke-width="2.5" />
-  <rect x="${boxX + 18}" y="${boxY + 10}" width="24" height="20" rx="2" fill="${theme.accents.yellow}" stroke="#111111" stroke-width="1.5" />
-  <text x="${boxX + 30}" y="${boxY + 24}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#111111">01</text>
-  <text x="${boxX + 52}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13" font-weight="900" fill="${theme.ink}">TECH STACK &amp; WEAPONS</text>
+  <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" fill="${theme.headerBg}" stroke="${theme.border}" stroke-width="2.5" />
+  <rect x="${boxX + 2}" y="${boxY + 2}" width="${boxW - 4}" height="36" fill="url(#stackHatch)" />
+  <polygon points="${chamferPoints(boxX + 18, boxY + 10, 26, 20, 4)}" fill="${crimson}" />
+  <text x="${boxX + 31}" y="${boxY + 24}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#FFFFFF">01</text>
+  <text x="${boxX + 54}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13" font-weight="900" fill="${theme.ink}">TECH STACK &amp; WEAPONS</text>
   ${headerPill.svg}
   ${rowsMarkup}
   `;
@@ -266,13 +401,14 @@ export function renderStack(config, theme) {
   return svgDocument({
     width,
     height,
-    title: "Tech Stack Grid",
+    title: "Manga Tech Stack Loadout",
+    defs,
     body
   });
 }
 
 /**
- * Generates a sleek Neo-Brutalist section header strip for Featured Builds (880 x 58).
+ * Generates an animated Manga Story Arc Section Header for Featured Builds (880 x 58).
  */
 export function renderBuildsHeader(config, theme) {
   const width = 880;
@@ -281,25 +417,42 @@ export function renderBuildsHeader(config, theme) {
   const boxY = 6;
   const boxW = 860;
   const boxH = 42;
+  const crimson = theme.crimson;
 
   const count = (config.projects || []).length;
-  const badgeLabel = `${count} SHIPPED`;
+  const badgeLabel = `ARC // ${count} SHIPPED`;
   const badgeW = measurePillWidth(badgeLabel, { fontSize: 10.5, padX: 10, mono: true, bold: true });
   const badgePill = pill({
     x: boxX + boxW - badgeW - 18,
     y: boxY + 9,
     label: badgeLabel,
-    fill: theme.accents.coral,
-    stroke: "#111111",
-    textColor: "#111111",
+    fill: crimson,
+    stroke: crimson,
+    textColor: "#FFFFFF",
     fontSize: 10.5,
     h: 24,
     padX: 10,
-    strokeWidth: 1.5
+    strokeWidth: 1.5,
+    chamfer: 5
   });
 
+  const style = `
+    @keyframes beamSweep {
+      0% { transform: translateX(-140px); opacity: 0; }
+      50% { opacity: 0.7; }
+      100% { transform: translateX(700px); opacity: 0; }
+    }
+    .beam-line { animation: beamSweep 3.8s ease-in-out infinite; }
+  `;
+
+  const defs = `
+    <clipPath id="buildsHeadClip">
+      <rect x="${boxX + 2}" y="${boxY + 2}" width="${boxW - 4}" height="${boxH - 4}" />
+    </clipPath>
+  `;
+
   const body = `
-  ${brutalistBox({
+  ${mangaPanel({
     x: boxX,
     y: boxY,
     w: boxW,
@@ -308,12 +461,14 @@ export function renderBuildsHeader(config, theme) {
     stroke: theme.border,
     shadow: theme.shadow,
     strokeWidth: 2.5,
-    shadowOffset: 5,
-    rx: 3
+    shadowOffset: 5
   })}
-  <rect x="${boxX + 18}" y="${boxY + 11}" width="24" height="20" rx="2" fill="${theme.accents.coral}" stroke="#111111" stroke-width="1.5" />
-  <text x="${boxX + 30}" y="${boxY + 25}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#111111">02</text>
-  <text x="${boxX + 52}" y="${boxY + 26}" font-family="${FONT_MONO}" font-size="13" font-weight="900" fill="${theme.ink}">FEATURED BUILDS</text>
+  <g clip-path="url(#buildsHeadClip)">
+    <rect class="beam-line" x="${boxX}" y="${boxY + boxH - 5}" width="180" height="3" fill="${crimson}" />
+  </g>
+  <polygon points="${chamferPoints(boxX + 18, boxY + 11, 26, 20, 4)}" fill="${crimson}" />
+  <text x="${boxX + 31}" y="${boxY + 25}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#FFFFFF">02</text>
+  <text x="${boxX + 54}" y="${boxY + 26}" font-family="${FONT_MONO}" font-size="13" font-weight="900" fill="${theme.ink}">FEATURED BUILDS</text>
   ${badgePill.svg}
   `;
 
@@ -321,12 +476,14 @@ export function renderBuildsHeader(config, theme) {
     width,
     height,
     title: "Featured Builds Header",
+    defs,
+    style,
     body
   });
 }
 
 /**
- * Generates an individual clickable Featured Project Card SVG (426 x 220).
+ * Generates an individual clickable Manga Story-Panel Project Card SVG (426 x 220).
  */
 export function renderProjectCard(project, index, theme) {
   const width = 426;
@@ -335,9 +492,11 @@ export function renderProjectCard(project, index, theme) {
   const boxY = 6;
   const boxW = 408;
   const boxH = 204;
+  const crimson = theme.crimson;
 
-  const headerAccent = index % 2 === 0 ? theme.accents.yellow : theme.accents.coral;
-  const codeLabel = truncateToWidth(String(project.code || `PROJECT_0${index + 1}`).toUpperCase(), 140, 11.5, { mono: true, bold: true });
+  const isLead = index % 2 === 0;
+  const headerFill = isLead ? crimson : theme.headerBg;
+  const codeLabel = truncateToWidth(String(project.code || `ARC_0${index + 1}`).toUpperCase(), 140, 11.5, { mono: true, bold: true });
   const titleText = truncateToWidth(project.name || "Untitled Project", 362, 22, { bold: true });
   const descLines = wrapText(project.description || "", 364, 13.5, 2);
 
@@ -353,24 +512,28 @@ export function renderProjectCard(project, index, theme) {
     x: starsX,
     y: boxY + 8,
     label: starsLabel,
-    fill: "#FFFDF7",
-    stroke: "#111111",
+    fill: theme.paper,
+    stroke: theme.border,
+    textColor: theme.ink,
     fontSize: 10.5,
     h: 24,
     padX: 9,
-    strokeWidth: 1.5
+    strokeWidth: 1.5,
+    chamfer: 4
   });
 
   const langPill = pill({
     x: langX,
     y: boxY + 8,
     label: langLabel,
-    fill: "#FFFDF7",
-    stroke: "#111111",
+    fill: theme.paper,
+    stroke: theme.border,
+    textColor: theme.ink,
     fontSize: 10.5,
     h: 24,
     padX: 9,
-    strokeWidth: 1.5
+    strokeWidth: 1.5,
+    chamfer: 4
   });
 
   const ctaW = 90;
@@ -388,7 +551,8 @@ export function renderProjectCard(project, index, theme) {
       fontSize: 11,
       h: 26,
       padX: 10,
-      strokeWidth: 1.5
+      strokeWidth: 1.5,
+      chamfer: 4
     });
     if (tagX + tagPill.width > ctaX - 12) break;
     tagsMarkup.push(tagPill.svg);
@@ -398,8 +562,14 @@ export function renderProjectCard(project, index, theme) {
   const isLiveDemo = Boolean(project.url && project.repoUrl && project.url !== project.repoUrl);
   const ctaWord = isLiveDemo ? "LIVE ↗" : "VIEW ↗";
 
+  const defs = `
+    <pattern id="cardTone${index}" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="${theme.ink}" fill-opacity="${theme.dotOpacity}" />
+    </pattern>
+  `;
+
   const body = `
-  ${brutalistBox({
+  ${mangaPanel({
     x: boxX,
     y: boxY,
     w: boxW,
@@ -408,13 +578,14 @@ export function renderProjectCard(project, index, theme) {
     stroke: theme.border,
     shadow: theme.shadow,
     strokeWidth: 2.5,
-    shadowOffset: 6,
-    rx: 3
+    shadowOffset: 5
   })}
+  <rect x="${boxX + 2}" y="${boxY + 42}" width="${boxW - 4}" height="${boxH - 44}" fill="url(#cardTone${index})" />
 
-  <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" rx="2" fill="${headerAccent}" stroke="${theme.border}" stroke-width="2.5" />
-  <line x1="${boxX}" y1="${boxY + 40}" x2="${boxX + boxW}" y2="${boxY + 40}" stroke="#111111" stroke-width="2" />
-  <text x="${boxX + 18}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="11.5" font-weight="900" fill="#111111">${esc(codeLabel)}</text>
+  <!-- Slanted Manga Header Banner -->
+  <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" fill="${headerFill}" stroke="${theme.border}" stroke-width="2.5" />
+  <polygon points="${boxX},${boxY} ${boxX + 128},${boxY} ${boxX + 114},${boxY + 40} ${boxX},${boxY + 40}" fill="${crimson}" />
+  <text x="${boxX + 16}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="11.5" font-weight="900" fill="#FFFFFF">${esc(codeLabel)}</text>
   ${langPill.svg}
   ${starsPill.svg}
 
@@ -424,34 +595,36 @@ export function renderProjectCard(project, index, theme) {
 
   ${tagsMarkup.join("\n  ")}
 
-  <rect x="${ctaX}" y="${boxY + 159}" width="${ctaW}" height="28" rx="2" fill="${headerAccent}" stroke="#111111" stroke-width="2" />
-  <text x="${ctaX + ctaW / 2}" y="${boxY + 177}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#111111">${ctaWord}</text>
+  <polygon points="${chamferPoints(ctaX, boxY + 159, ctaW, 28, 6)}" fill="${crimson}" />
+  <text x="${ctaX + ctaW / 2}" y="${boxY + 177}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#FFFFFF">${ctaWord}</text>
   `;
 
   return svgDocument({
     width,
     height,
-    title: `${project.name} Project Card`,
+    title: `${project.name} Manga Project Card`,
+    defs,
     body
   });
 }
 
 /**
- * Generates the Telemetry & Language Mix SVG ("03 // TELEMETRY & OUTPUT") (880 x 238).
+ * Generates an animated Manga Combat Stat Sheet SVG ("03 // TELEMETRY & OUTPUT") (880 x 240).
  */
 export function renderStats(config, theme) {
   const width = 880;
-  const height = 238;
+  const height = 240;
   const boxX = 6;
   const boxY = 6;
   const boxW = 860;
-  const boxH = 222;
+  const boxH = 224;
+  const crimson = theme.crimson;
 
   const stats = config.stats || {};
   const kpis = [
-    { label: "PUBLIC REPOS", value: formatStat(stats.publicRepos ?? 0), accent: theme.accents.yellow },
-    { label: "TOTAL STARS", value: formatStat(stats.totalStars ?? 0), accent: theme.accents.coral },
-    { label: "FOLLOWERS", value: formatStat(stats.followers ?? 0), accent: theme.ink },
+    { label: "PUBLIC REPOS", value: formatStat(stats.publicRepos ?? 0), accent: crimson },
+    { label: "TOTAL STARS", value: formatStat(stats.totalStars ?? 0), accent: theme.ink },
+    { label: "FOLLOWERS", value: formatStat(stats.followers ?? 0), accent: crimson },
     { label: "SHIP SCORE", value: String(stats.focusScore ?? "99%"), accent: theme.accents.slate }
   ];
 
@@ -463,8 +636,8 @@ export function renderStats(config, theme) {
   const kpiMarkup = kpis.map((kpi, idx) => {
     const x = kpiStartX + idx * (kpiW + kpiGap);
     return `
-      <rect x="${x}" y="${kpiY}" width="${kpiW}" height="76" rx="2" fill="${theme.kpiCardBg}" stroke="${theme.chipBorder}" stroke-width="1.5" />
-      <rect x="${x}" y="${kpiY}" width="${kpiW}" height="6" fill="${kpi.accent}" />
+      <polygon points="${chamferPoints(x, kpiY, kpiW, 76, 8)}" fill="${theme.kpiCardBg}" stroke="${theme.chipBorder}" stroke-width="1.5" />
+      <rect x="${x}" y="${kpiY}" width="${kpiW - 8}" height="5" fill="${kpi.accent}" />
       <text x="${x + 14}" y="${kpiY + 42}" font-family="${FONT_SANS}" font-size="27" font-weight="900" fill="${theme.ink}">${esc(kpi.value)}</text>
       <text x="${x + 14}" y="${kpiY + 62}" font-family="${FONT_MONO}" font-size="10.5" font-weight="800" fill="${theme.muted}">${esc(kpi.label)}</text>
     `;
@@ -477,13 +650,12 @@ export function renderStats(config, theme) {
 
   const langs = (config.languages || []).filter((l) => l.percent > 0).slice(0, 5);
   const totalPct = langs.reduce((sum, l) => sum + l.percent, 0) || 100;
-  const barColors = [theme.accents.yellow, theme.accents.coral, theme.ink, theme.accents.slate, "#52525B"];
 
   let segX = barX;
   const barSegments = langs.map((lang, idx) => {
     const isLast = idx === langs.length - 1;
     const segW = isLast ? (barX + barW - segX) : Math.max(10, Math.round((lang.percent / totalPct) * barW));
-    const fill = barColors[idx % barColors.length];
+    const fill = theme.barColors[idx % theme.barColors.length];
     const rect = `<rect x="${segX}" y="${barY}" width="${segW}" height="${barH}" fill="${fill}" />`;
     const divider = idx > 0
       ? `<line x1="${segX}" y1="${barY}" x2="${segX}" y2="${barY + barH}" stroke="${theme.paper}" stroke-width="2" />`
@@ -496,7 +668,7 @@ export function renderStats(config, theme) {
   const legendMarkup = langs.map((lang, idx) => {
     const lx = barX + idx * legendSpacing;
     const ly = barY + 44;
-    const fill = barColors[idx % barColors.length];
+    const fill = theme.barColors[idx % theme.barColors.length];
     return `
       <rect x="${lx}" y="${ly - 10}" width="11" height="11" fill="${fill}" stroke="${theme.chipBorder}" stroke-width="1.5" />
       <text x="${lx + 18}" y="${ly}" font-family="${FONT_MONO}" font-size="11.5" font-weight="800" fill="${theme.ink}">${esc(lang.name)} ${lang.percent}%</text>
@@ -509,16 +681,34 @@ export function renderStats(config, theme) {
     x: boxX + boxW - handlePillW - 18,
     y: boxY + 8,
     label: statsHandle,
-    fill: theme.accents.yellow,
-    stroke: "#111111",
+    fill: crimson,
+    stroke: crimson,
+    textColor: "#FFFFFF",
     fontSize: 10.5,
     h: 24,
     padX: 10,
-    strokeWidth: 1.5
+    strokeWidth: 1.5,
+    chamfer: 5
   });
 
+  const style = `
+    @keyframes barShimmer {
+      0% { transform: translateX(-180px); opacity: 0; }
+      40% { opacity: 0.28; }
+      60% { opacity: 0.28; }
+      100% { transform: translateX(840px); opacity: 0; }
+    }
+    .bar-pulse { animation: barShimmer 4.2s ease-in-out infinite; }
+  `;
+
+  const defs = `
+    <clipPath id="langBarClip">
+      <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" />
+    </clipPath>
+  `;
+
   const body = `
-  ${brutalistBox({
+  ${mangaPanel({
     x: boxX,
     y: boxY,
     w: boxW,
@@ -527,79 +717,95 @@ export function renderStats(config, theme) {
     stroke: theme.border,
     shadow: theme.shadow,
     strokeWidth: 2.5,
-    shadowOffset: 6,
-    rx: 3
+    shadowOffset: 5
   })}
-  <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" rx="2" fill="${theme.headerBg}" stroke="${theme.border}" stroke-width="2.5" />
-  <rect x="${boxX + 18}" y="${boxY + 10}" width="24" height="20" rx="2" fill="${theme.accents.yellow}" stroke="#111111" stroke-width="1.5" />
-  <text x="${boxX + 30}" y="${boxY + 24}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#111111">03</text>
-  <text x="${boxX + 52}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13" font-weight="900" fill="${theme.ink}">TELEMETRY &amp; OUTPUT</text>
+  <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" fill="${theme.headerBg}" stroke="${theme.border}" stroke-width="2.5" />
+  <polygon points="${chamferPoints(boxX + 18, boxY + 10, 26, 20, 4)}" fill="${crimson}" />
+  <text x="${boxX + 31}" y="${boxY + 24}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#FFFFFF">03</text>
+  <text x="${boxX + 54}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13" font-weight="900" fill="${theme.ink}">COMBAT TELEMETRY</text>
   ${handlePill.svg}
 
   ${kpiMarkup}
 
-  <g>
+  <g clip-path="url(#langBarClip)">
     ${barSegments}
-    <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="none" stroke="${theme.chipBorder}" stroke-width="1.5" />
+    <polygon class="bar-pulse" points="${barX},${barY} ${barX + 100},${barY} ${barX + 80},${barY + barH} ${barX - 20},${barY + barH}" fill="#FFFFFF" />
   </g>
+  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="none" stroke="${theme.chipBorder}" stroke-width="1.5" />
   ${legendMarkup}
   `;
 
   return svgDocument({
     width,
     height,
-    title: "GitHub Telemetry and Language Breakdown",
+    title: "GitHub Combat Telemetry and Language Breakdown",
+    defs,
+    style,
     body
   });
 }
 
 /**
- * Generates the Call-To-Action Footer Banner SVG (880 x 102).
+ * Generates an animated Manga Cliffhanger CTA Footer Banner SVG (880 x 104).
  */
 export function renderFooter(config, theme) {
   const width = 880;
-  const height = 102;
+  const height = 104;
   const boxX = 6;
   const boxY = 6;
   const boxW = 860;
-  const boxH = 84;
+  const boxH = 86;
+  const crimson = theme.crimson;
 
   const footer = config.footer || {};
-  const headline = truncateToWidth(footer.headline || "GOT AN IDEA? LET'S BUILD.", 610, 19, { bold: true });
-  const subline = truncateToWidth(footer.subline || "Open to interesting problems & collabs.", 610, 13.5);
+  const headline = truncateToWidth(footer.headline || "TO BE CONTINUED... LET'S BUILD.", 590, 19, { bold: true });
+  const subline = truncateToWidth(footer.subline || "Explore live apps & source builds at yashhhh.vercel.app.", 590, 13.5);
   const ctaLabel = truncateToWidth(String(footer.ctaLabel || "PORTFOLIO ->").toUpperCase(), 120, 12, { mono: true, bold: true });
 
-  const ctaX = boxX + boxW - 170;
-  const ctaY = boxY + 21;
-  const ctaW = 146;
+  const ctaX = boxX + boxW - 174;
+  const ctaY = boxY + 22;
+  const ctaW = 150;
   const ctaH = 42;
 
+  const style = `
+    @keyframes arrowSlide {
+      0%, 100% { transform: translateX(0px); opacity: 0.7; }
+      50% { transform: translateX(6px); opacity: 1; }
+    }
+    .next-arrow { animation: arrowSlide 1.4s ease-in-out infinite; }
+  `;
+
   const body = `
-  ${brutalistBox({
+  ${mangaPanel({
     x: boxX,
     y: boxY,
     w: boxW,
     h: boxH,
-    fill: theme.accents.yellow,
-    stroke: theme.mode === "dark" ? theme.border : "#111111",
+    fill: crimson,
+    stroke: theme.border,
     shadow: theme.shadow,
     strokeWidth: 2.5,
-    shadowOffset: 6,
-    rx: 3
+    shadowOffset: 5
   })}
 
-  <text x="${boxX + 26}" y="${boxY + 38}" font-family="${FONT_SANS}" font-size="19" font-weight="900" letter-spacing="-0.4" fill="#111111">${esc(headline)}</text>
-  <text x="${boxX + 26}" y="${boxY + 62}" font-family="${FONT_SANS}" font-size="13.5" font-weight="700" fill="#222222">${esc(subline)}</text>
+  <!-- Slanted dark ink contrast panel -->
+  <polygon points="${boxX},${boxY} ${boxX + 660},${boxY} ${boxX + 620},${boxY + boxH} ${boxX},${boxY + boxH}" fill="${theme.mode === "dark" ? "#14151D" : "#09090B"}" />
 
-  <rect x="${ctaX + 3}" y="${ctaY + 3}" width="${ctaW}" height="${ctaH}" rx="2" fill="${theme.accents.coral}" />
-  <rect x="${ctaX}" y="${ctaY}" width="${ctaW}" height="${ctaH}" rx="2" fill="#111111" stroke="#111111" stroke-width="2" />
-  <text x="${ctaX + ctaW / 2}" y="${ctaY + 25}" text-anchor="middle" font-family="${FONT_MONO}" font-size="12" font-weight="900" fill="#FFE600">${esc(ctaLabel)}</text>
+  <text x="${boxX + 26}" y="${boxY + 24}" font-family="${FONT_MONO}" font-size="10.5" font-weight="900" fill="${crimson}">TO BE CONTINUED</text>
+  <text class="next-arrow" x="${boxX + 132}" y="${boxY + 24}" font-family="${FONT_MONO}" font-size="10.5" font-weight="900" fill="${crimson}">&gt;&gt;&gt;</text>
+  <text x="${boxX + 26}" y="${boxY + 48}" font-family="${FONT_SANS}" font-size="19" font-weight="900" letter-spacing="-0.4" fill="#FFFFFF">${esc(headline)}</text>
+  <text x="${boxX + 26}" y="${boxY + 70}" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="#D4D4D8">${esc(subline)}</text>
+
+  <polygon points="${chamferPoints(ctaX + 3, ctaY + 3, ctaW, ctaH, 8)}" fill="#09090B" />
+  <polygon points="${chamferPoints(ctaX, ctaY, ctaW, ctaH, 8)}" fill="#FFFFFF" stroke="#09090B" stroke-width="2" />
+  <text x="${ctaX + ctaW / 2}" y="${ctaY + 25}" text-anchor="middle" font-family="${FONT_MONO}" font-size="12" font-weight="900" fill="#09090B">${esc(ctaLabel)}</text>
   `;
 
   return svgDocument({
     width,
     height,
-    title: "Profile Call to Action Footer",
+    title: "Manga Cliffhanger Call to Action Footer",
+    style,
     body
   });
 }
