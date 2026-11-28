@@ -77,7 +77,7 @@ function pictureTag(name, alt, width) {
 }
 
 function linkedPicture(href, name, alt, width) {
-  return `<a href="${esc(href)}">\n${pictureTag(name, alt, width)}\n</a>`;
+  return `<a href="${esc(href)}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${name}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/${name}-light.svg" /><img alt="${esc(alt)}" src="./assets/${name}-light.svg" width="${width}" /></picture></a>`;
 }
 
 /**
@@ -85,16 +85,16 @@ function linkedPicture(href, name, alt, width) {
  */
 function buildReadme(config) {
   const socials = (config.socials || [])
-    .map((s) => linkedPicture(s.url, `social-${s.id}`, s.label, 206))
-    .join("\n  ");
+    .map((s) => linkedPicture(s.url, `social-${s.id}`, s.label, 185))
+    .join("&nbsp;");
 
   const projects = config.projects || [];
   const projectRows = [];
   for (let i = 0; i < projects.length; i += 2) {
     const pair = projects.slice(i, i + 2);
     const pairHtml = pair
-      .map((p, offset) => linkedPicture(p.url, `project-${i + offset + 1}`, p.name, 426))
-      .join("\n  ");
+      .map((p, offset) => linkedPicture(p.url, `project-${i + offset + 1}`, p.name, 376))
+      .join("&nbsp;");
     const linksHtml = pair
       .map((p) => {
         const hasSeparateRepo = p.repoUrl && p.repoUrl !== p.url;
@@ -112,17 +112,17 @@ function buildReadme(config) {
 
 <div align="center">
 
-${pictureTag("hero", `${config.displayName || "Developer"} — Neo-Brutalist GitHub Profile`, 880)}
+${pictureTag("hero", `${config.displayName || "Developer"} — Neo-Brutalist GitHub Profile`, 760)}
 
 <p align="center">
   ${socials}
 </p>
 
-${pictureTag("bento", "What I Do & Currently", 880)}
+${pictureTag("bento", "What I Do & Currently", 760)}
 
 <br/>
 
-${pictureTag("stack", "Tech Stack & Weapons", 880)}
+${pictureTag("stack", "Tech Stack & Weapons", 760)}
 
 </div>
 
@@ -136,11 +136,11 @@ ${projectRows.join("\n\n")}
 
 <br/>
 
-${pictureTag("stats", "GitHub Telemetry & Top Languages", 880)}
+${pictureTag("stats", "GitHub Telemetry & Top Languages", 760)}
 
 <br/>
 
-${linkedPicture(footerHref, "footer", "Get in Touch", 880)}
+${linkedPicture(footerHref, "footer", "Get in Touch", 760)}
 
 </div>
 `;
@@ -153,25 +153,34 @@ function buildPreviewHtml(config) {
   const socialsHtml = (config.socials || [])
     .map(
       (s) =>
-        `<a class="social-link" href="${esc(s.url)}" target="_blank" rel="noreferrer"><img data-asset="social-${esc(s.id)}" src="./assets/social-${esc(s.id)}-light.svg" alt="${esc(s.label)}" width="206" /></a>`
+        `<a class="social-link" href="${esc(s.url)}" target="_blank" rel="noreferrer"><img data-asset="social-${esc(s.id)}" src="./assets/social-${esc(s.id)}-light.svg" alt="${esc(s.label)}" width="194" /></a>`
     )
     .join("\n          ");
 
-  const projectsHtml = (config.projects || [])
-    .map(
-      (p, idx) =>
-        `<a class="project-link" href="${esc(p.url)}" target="_blank" rel="noreferrer"><img data-asset="project-${idx + 1}" src="./assets/project-${idx + 1}-light.svg" alt="${esc(p.name)}" width="426" /></a>`
-    )
-    .join("\n          ");
-
-  const projectLinksHtml = (config.projects || [])
-    .map((p) => {
-      const hasSeparateRepo = p.repoUrl && p.repoUrl !== p.url;
-      return hasSeparateRepo
-        ? `<strong>${esc(p.name)}</strong>: <a href="${esc(p.url)}" target="_blank" rel="noreferrer">Live</a> · <a href="${esc(p.repoUrl)}" target="_blank" rel="noreferrer">Repo</a>`
-        : `<strong>${esc(p.name)}</strong>: <a href="${esc(p.url)}" target="_blank" rel="noreferrer">Repo</a>`;
-    })
-    .join(" &nbsp;|&nbsp; ");
+  const projects = config.projects || [];
+  const projectRowsHtml = [];
+  for (let i = 0; i < projects.length; i += 2) {
+    const pair = projects.slice(i, i + 2);
+    const cardsHtml = pair
+      .map(
+        (p, offset) =>
+          `<a class="project-link" href="${esc(p.url)}" target="_blank" rel="noreferrer"><img data-asset="project-${i + offset + 1}" src="./assets/project-${i + offset + 1}-light.svg" alt="${esc(p.name)}" width="396" /></a>`
+      )
+      .join("\n          ");
+    const linksHtml = pair
+      .map((p) => {
+        const hasSeparateRepo = p.repoUrl && p.repoUrl !== p.url;
+        return hasSeparateRepo
+          ? `<strong>${esc(p.name)}</strong>: <a href="${esc(p.url)}" target="_blank" rel="noreferrer">Live</a> · <a href="${esc(p.repoUrl)}" target="_blank" rel="noreferrer">Repo</a>`
+          : `<strong>${esc(p.name)}</strong>: <a href="${esc(p.url)}" target="_blank" rel="noreferrer">Repo</a>`;
+      })
+      .join(" &nbsp;|&nbsp; ");
+    projectRowsHtml.push(`
+        <div class="row-wrap project-row">
+          ${cardsHtml}
+        </div>
+        <div class="sub-links">${linksHtml}</div>`);
+  }
 
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -243,7 +252,7 @@ function buildPreviewHtml(config) {
       border-color: #111111;
     }
     .gh-shell {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 28px auto 64px;
       padding: 0 24px;
       display: grid;
@@ -312,11 +321,37 @@ function buildPreviewHtml(config) {
     }
     .row-wrap {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
+      max-width: 800px;
     }
+    .row-wrap > a {
+      min-width: 0;
+    }
+    .social-row > a {
+      flex: 0 1 194px;
+    }
+    .project-row > a {
+      flex: 0 1 396px;
+    }
+    .gh-shell.mobile .row-wrap {
+      flex-wrap: wrap;
+    }
+    .gh-shell.mobile .social-row > a {
+      flex: 1 1 45%;
+    }
+    .gh-shell.mobile .project-row > a {
+      flex: 1 1 100%;
+    }
+    .sub-links {
+      font-size: 12px;
+      color: var(--gh-muted);
+      text-align: center;
+      margin-top: -6px;
+    }
+    .sub-links a { color: inherit; }
     .section-title {
       font-size: 16px;
       font-weight: 800;
@@ -325,6 +360,10 @@ function buildPreviewHtml(config) {
     }
     @media (max-width: 960px) {
       .gh-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .row-wrap { flex-wrap: wrap; }
+      .project-row > a { flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -351,24 +390,21 @@ function buildPreviewHtml(config) {
     <section class="readme-card">
       <div class="readme-header">${esc(config.username || "your-username")} / README.md</div>
       <div class="readme-flow">
-        <img data-asset="hero" src="./assets/hero-light.svg" alt="Hero Banner" width="880" />
+        <img data-asset="hero" src="./assets/hero-light.svg" alt="Hero Banner" width="800" />
 
-        <div class="row-wrap">
+        <div class="row-wrap social-row">
           ${socialsHtml}
         </div>
 
-        <img data-asset="bento" src="./assets/bento-light.svg" alt="What I Do and Currently" width="880" />
-        <img data-asset="stack" src="./assets/stack-light.svg" alt="Tech Stack" width="880" />
+        <img data-asset="bento" src="./assets/bento-light.svg" alt="What I Do and Currently" width="800" />
+        <img data-asset="stack" src="./assets/stack-light.svg" alt="Tech Stack" width="800" />
 
         <h3 class="section-title">⚡ FEATURED BUILDS</h3>
-        <div class="row-wrap">
-          ${projectsHtml}
-        </div>
-        <div style="font-size:12px;color:var(--gh-muted);text-align:center;">${projectLinksHtml}</div>
+        ${projectRowsHtml.join("\n")}
 
-        <img data-asset="stats" src="./assets/stats-light.svg" alt="Telemetry and Stats" width="880" />
+        <img data-asset="stats" src="./assets/stats-light.svg" alt="Telemetry and Stats" width="800" />
         <a href="${esc(config.footer?.ctaUrl || "#")}" target="_blank" rel="noreferrer">
-          <img data-asset="footer" src="./assets/footer-light.svg" alt="Footer CTA" width="880" />
+          <img data-asset="footer" src="./assets/footer-light.svg" alt="Footer CTA" width="800" />
         </a>
       </div>
     </section>

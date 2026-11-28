@@ -68,7 +68,7 @@
       border-color: #111111;
     }
     .gh-shell {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 28px auto 64px;
       padding: 0 24px;
       display: grid;
@@ -137,11 +137,37 @@
     }
     .row-wrap {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
+      max-width: 800px;
     }
+    .row-wrap > a {
+      min-width: 0;
+    }
+    .social-row > a {
+      flex: 0 1 194px;
+    }
+    .project-row > a {
+      flex: 0 1 396px;
+    }
+    .gh-shell.mobile .row-wrap {
+      flex-wrap: wrap;
+    }
+    .gh-shell.mobile .social-row > a {
+      flex: 1 1 45%;
+    }
+    .gh-shell.mobile .project-row > a {
+      flex: 1 1 100%;
+    }
+    .sub-links {
+      font-size: 12px;
+      color: var(--gh-muted);
+      text-align: center;
+      margin-top: -6px;
+    }
+    .sub-links a { color: inherit; }
     .section-title {
       font-size: 16px;
       font-weight: 800;
@@ -150,6 +176,10 @@
     }
     @media (max-width: 960px) {
       .gh-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .row-wrap { flex-wrap: wrap; }
+      .project-row > a { flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -176,30 +206,35 @@
     <section class="readme-card">
       <div class="readme-header">yashk40 / README.md</div>
       <div class="readme-flow">
-        <img data-asset="hero" src="./assets/hero-light.svg" alt="Hero Banner" width="880" />
+        <img data-asset="hero" src="./assets/hero-light.svg" alt="Hero Banner" width="800" />
 
-        <div class="row-wrap">
-          <a class="social-link" href="https://github.com/yashk40" target="_blank" rel="noreferrer"><img data-asset="social-github" src="./assets/social-github-light.svg" alt="GITHUB" width="206" /></a>
-          <a class="social-link" href="https://yashhhh.vercel.app/" target="_blank" rel="noreferrer"><img data-asset="social-portfolio" src="./assets/social-portfolio-light.svg" alt="PORTFOLIO" width="206" /></a>
-          <a class="social-link" href="https://meet-ioo.vercel.app/" target="_blank" rel="noreferrer"><img data-asset="social-meetio" src="./assets/social-meetio-light.svg" alt="MEET.IO" width="206" /></a>
-          <a class="social-link" href="https://neuracdn.vercel.app" target="_blank" rel="noreferrer"><img data-asset="social-neuracdn" src="./assets/social-neuracdn-light.svg" alt="NEURA CDN" width="206" /></a>
+        <div class="row-wrap social-row">
+          <a class="social-link" href="https://github.com/yashk40" target="_blank" rel="noreferrer"><img data-asset="social-github" src="./assets/social-github-light.svg" alt="GITHUB" width="194" /></a>
+          <a class="social-link" href="https://yashhhh.vercel.app/" target="_blank" rel="noreferrer"><img data-asset="social-portfolio" src="./assets/social-portfolio-light.svg" alt="PORTFOLIO" width="194" /></a>
+          <a class="social-link" href="https://meet-ioo.vercel.app/" target="_blank" rel="noreferrer"><img data-asset="social-meetio" src="./assets/social-meetio-light.svg" alt="MEET.IO" width="194" /></a>
+          <a class="social-link" href="https://neuracdn.vercel.app" target="_blank" rel="noreferrer"><img data-asset="social-neuracdn" src="./assets/social-neuracdn-light.svg" alt="NEURA CDN" width="194" /></a>
         </div>
 
-        <img data-asset="bento" src="./assets/bento-light.svg" alt="What I Do and Currently" width="880" />
-        <img data-asset="stack" src="./assets/stack-light.svg" alt="Tech Stack" width="880" />
+        <img data-asset="bento" src="./assets/bento-light.svg" alt="What I Do and Currently" width="800" />
+        <img data-asset="stack" src="./assets/stack-light.svg" alt="Tech Stack" width="800" />
 
         <h3 class="section-title">⚡ FEATURED BUILDS</h3>
-        <div class="row-wrap">
-          <a class="project-link" href="https://meet-ioo.vercel.app/" target="_blank" rel="noreferrer"><img data-asset="project-1" src="./assets/project-1-light.svg" alt="Meet.io" width="426" /></a>
-          <a class="project-link" href="https://neuracdn.vercel.app" target="_blank" rel="noreferrer"><img data-asset="project-2" src="./assets/project-2-light.svg" alt="Neura CDN" width="426" /></a>
-          <a class="project-link" href="https://res-ai-eosin.vercel.app" target="_blank" rel="noreferrer"><img data-asset="project-3" src="./assets/project-3-light.svg" alt="Res.ai" width="426" /></a>
-          <a class="project-link" href="https://github.com/yashk40/Dynamic-island" target="_blank" rel="noreferrer"><img data-asset="project-4" src="./assets/project-4-light.svg" alt="Dynamic Island" width="426" /></a>
+        
+        <div class="row-wrap project-row">
+          <a class="project-link" href="https://meet-ioo.vercel.app/" target="_blank" rel="noreferrer"><img data-asset="project-1" src="./assets/project-1-light.svg" alt="Meet.io" width="396" /></a>
+          <a class="project-link" href="https://neuracdn.vercel.app" target="_blank" rel="noreferrer"><img data-asset="project-2" src="./assets/project-2-light.svg" alt="Neura CDN" width="396" /></a>
         </div>
-        <div style="font-size:12px;color:var(--gh-muted);text-align:center;"><strong>Meet.io</strong>: <a href="https://meet-ioo.vercel.app/" target="_blank" rel="noreferrer">Live</a> · <a href="https://github.com/yashk40/Meet.io" target="_blank" rel="noreferrer">Repo</a> &nbsp;|&nbsp; <strong>Neura CDN</strong>: <a href="https://neuracdn.vercel.app" target="_blank" rel="noreferrer">Live</a> · <a href="https://github.com/yashk40/Neuracdn" target="_blank" rel="noreferrer">Repo</a> &nbsp;|&nbsp; <strong>Res.ai</strong>: <a href="https://res-ai-eosin.vercel.app" target="_blank" rel="noreferrer">Live</a> · <a href="https://github.com/yashk40/Res.ai" target="_blank" rel="noreferrer">Repo</a> &nbsp;|&nbsp; <strong>Dynamic Island</strong>: <a href="https://github.com/yashk40/Dynamic-island" target="_blank" rel="noreferrer">Repo</a></div>
+        <div class="sub-links"><strong>Meet.io</strong>: <a href="https://meet-ioo.vercel.app/" target="_blank" rel="noreferrer">Live</a> · <a href="https://github.com/yashk40/Meet.io" target="_blank" rel="noreferrer">Repo</a> &nbsp;|&nbsp; <strong>Neura CDN</strong>: <a href="https://neuracdn.vercel.app" target="_blank" rel="noreferrer">Live</a> · <a href="https://github.com/yashk40/Neuracdn" target="_blank" rel="noreferrer">Repo</a></div>
 
-        <img data-asset="stats" src="./assets/stats-light.svg" alt="Telemetry and Stats" width="880" />
+        <div class="row-wrap project-row">
+          <a class="project-link" href="https://res-ai-eosin.vercel.app" target="_blank" rel="noreferrer"><img data-asset="project-3" src="./assets/project-3-light.svg" alt="Res.ai" width="396" /></a>
+          <a class="project-link" href="https://github.com/yashk40/Dynamic-island" target="_blank" rel="noreferrer"><img data-asset="project-4" src="./assets/project-4-light.svg" alt="Dynamic Island" width="396" /></a>
+        </div>
+        <div class="sub-links"><strong>Res.ai</strong>: <a href="https://res-ai-eosin.vercel.app" target="_blank" rel="noreferrer">Live</a> · <a href="https://github.com/yashk40/Res.ai" target="_blank" rel="noreferrer">Repo</a> &nbsp;|&nbsp; <strong>Dynamic Island</strong>: <a href="https://github.com/yashk40/Dynamic-island" target="_blank" rel="noreferrer">Repo</a></div>
+
+        <img data-asset="stats" src="./assets/stats-light.svg" alt="Telemetry and Stats" width="800" />
         <a href="https://yashhhh.vercel.app/" target="_blank" rel="noreferrer">
-          <img data-asset="footer" src="./assets/footer-light.svg" alt="Footer CTA" width="880" />
+          <img data-asset="footer" src="./assets/footer-light.svg" alt="Footer CTA" width="800" />
         </a>
       </div>
     </section>
