@@ -1,0 +1,12 @@
+{
+  "name": "neo-brutalist-github-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted Neo-Brutalism GitHub profile README and Light/Dark animated SVG generator.",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "sync": "node scripts/generate.mjs --fetch",
+    "test": "node scripts/verify.mjs"
+  }
+}

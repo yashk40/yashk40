@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="54" viewBox="0 0 206 54" role="img" aria-label="PORTFOLIO Link Button">
+  <title>PORTFOLIO Link Button</title>
+  
+  
+  
+  <rect x="8" y="8" width="192" height="40" rx="3" fill="#111111" />
+  <rect x="3" y="3" width="192" height="40" rx="3" fill="#7BF1A8" stroke="#111111" stroke-width="2.5" />
+  <g transform="translate(16, 15)"><circle cx="8" cy="8" r="6" fill="none" stroke="#111111" stroke-width="2"/><path d="M2 8h12M8 2c2.2 2.2 2.2 9.8 0 12M8 2c-2.2 2.2-2.2 9.8 0 12" fill="none" stroke="#111111" stroke-width="1.8"/></g>
+  <text x="41" y="27" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="900" fill="#111111">PORTFOLIO</text>
+  <text x="180" y="27" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="900" fill="#111111">↗</text>
+  
+</svg>

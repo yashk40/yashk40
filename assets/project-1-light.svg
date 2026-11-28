@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="426" height="226" viewBox="0 0 426 226" role="img" aria-label="BrutalKit UI Project Card">
+  <title>BrutalKit UI Project Card</title>
+  
+  
+  
+  <rect x="12" y="12" width="408" height="208" rx="3" fill="#111111" />
+  <rect x="6" y="6" width="408" height="208" rx="3" fill="#FFFDF5" stroke="#111111" stroke-width="3" />
+
+  <rect x="6" y="6" width="408" height="40" rx="2" fill="#FFE600" stroke="#111111" stroke-width="3" />
+  <line x1="6" y1="46" x2="414" y2="46" stroke="#111111" stroke-width="3" />
+  <text x="24" y="31" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="900" fill="#111111">PROJECT_01</text>
+  <rect x="259" y="16" width="84" height="24" rx="2" fill="#111111" />
+  <rect x="257" y="14" width="84" height="24" rx="2" fill="#FFFDF5" stroke="#111111" stroke-width="2" />
+  <text x="299" y="30" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="800" fill="#111111">TypeScript</text>
+  <rect x="351" y="16" width="51" height="24" rx="2" fill="#111111" />
+  <rect x="349" y="14" width="51" height="24" rx="2" fill="#FFFDF5" stroke="#111111" stroke-width="2" />
+  <text x="374.5" y="30" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="800" fill="#111111">★ 148</text>
+
+  <text x="26" y="86" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="-0.4" fill="#111111">BrutalKit UI</text>
+  <text x="26" y="115" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#3A3A3A">Zero-runtime neo-brutalist component primitives</text>
+  <text x="26" y="135" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#3A3A3A">with accessible keyboard physics.</text>
+
+  <rect x="28" y="170" width="53" height="26" rx="2" fill="#111111" />
+  <rect x="26" y="168" width="53" height="26" rx="2" fill="#F5F0DF" stroke="#111111" stroke-width="2" />
+  <text x="52.5" y="185" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="800" fill="#111111">React</text>
+  <rect x="89" y="170" width="44" height="26" rx="2" fill="#111111" />
+  <rect x="87" y="168" width="44" height="26" rx="2" fill="#F5F0DF" stroke="#111111" stroke-width="2" />
+  <text x="109" y="185" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="800" fill="#111111">CSS</text>
+  <rect x="141" y="170" width="47" height="26" rx="2" fill="#111111" />
+  <rect x="139" y="168" width="47" height="26" rx="2" fill="#F5F0DF" stroke="#111111" stroke-width="2" />
+  <text x="162.5" y="185" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="800" fill="#111111">A11y</text>
+
+  <rect x="305" y="171" width="94" height="28" rx="2" fill="#FFE600" />
+  <rect x="302" y="168" width="94" height="28" rx="2" fill="#111111" stroke="#111111" stroke-width="2" />
+  <text x="349" y="186" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="900" fill="#FFE600">VIEW ↗</text>
+  
+</svg>

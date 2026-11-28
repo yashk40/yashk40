@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YASH. — GitHub Neo-Brutalism Preview</title>
+  <style>
+    :root {
+      --gh-bg: #ffffff;
+      --gh-border: #d0d7de;
+      --gh-text: #1f2328;
+      --gh-muted: #656d76;
+      --gh-panel: #f6f8fa;
+      --gh-btn: #ffffff;
+    }
+    html[data-theme="dark"] {
+      --gh-bg: #0d1117;
+      --gh-border: #30363d;
+      --gh-text: #e6edf3;
+      --gh-muted: #8b949e;
+      --gh-panel: #161b22;
+      --gh-btn: #21262d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--gh-bg);
+      color: var(--gh-text);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--gh-panel);
+      border-bottom: 2px solid var(--gh-border);
+    }
+    .toolbar-title {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--gh-border);
+      background: var(--gh-btn);
+      color: var(--gh-text);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    button.active {
+      background: #FFE600;
+      color: #111111;
+      border-color: #111111;
+    }
+    .gh-shell {
+      max-width: 1240px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .gh-shell.mobile {
+      max-width: 440px;
+      grid-template-columns: 1fr;
+    }
+    .gh-sidebar {
+      border: 1px solid var(--gh-border);
+      border-radius: 10px;
+      padding: 20px;
+      background: var(--gh-panel);
+    }
+    .avatar {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 3px solid #111111;
+      background: linear-gradient(135deg, #FFE600 0%, #FF5E5B 55%, #72DDF7 100%);
+      display: grid;
+      place-items: center;
+      font-size: 64px;
+      font-weight: 900;
+      color: #111111;
+      box-shadow: 5px 5px 0 #111111;
+      margin-bottom: 16px;
+    }
+    .sidebar-name { font-size: 22px; font-weight: 800; margin: 0; }
+    .sidebar-handle { font-size: 16px; color: var(--gh-muted); margin: 2px 0 14px; }
+    .sidebar-bio { font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
+    .sidebar-tip {
+      font-size: 12px;
+      color: var(--gh-muted);
+      border-top: 1px solid var(--gh-border);
+      padding-top: 12px;
+      line-height: 1.5;
+    }
+    .readme-card {
+      border: 1px solid var(--gh-border);
+      border-radius: 8px;
+      padding: 24px;
+      background: var(--gh-bg);
+    }
+    .readme-header {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--gh-muted);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gh-border);
+    }
+    .readme-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .readme-flow img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin: 8px 0 0;
+    }
+    @media (max-width: 960px) {
+      .gh-shell { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-title">NEO-BRUTALISM GITHUB PROFILE PREVIEW</div>
+    <div class="controls">
+      <button id="themeBtn" type="button">Switch to Dark Mode</button>
+      <button id="viewportBtn" type="button">Mobile View (420px)</button>
+    </div>
+  </header>
+
+  <main id="shell" class="gh-shell">
+    <aside class="gh-sidebar">
+      <div class="avatar">Y</div>
+      <h1 class="sidebar-name">YASH.</h1>
+      <p class="sidebar-handle">yashk40</p>
+      <p class="sidebar-bio">Full-Stack Builder &amp; Design-Obsessed Engineer</p>
+      <div class="sidebar-tip">
+        Edit <code>profile.config.json</code> and run <code>npm run generate</code> to refresh all Light/Dark SVGs and <code>README.md</code>.
+      </div>
+    </aside>
+
+    <section class="readme-card">
+      <div class="readme-header">yashk40 / README.md</div>
+      <div class="readme-flow">
+        <img data-asset="hero" src="./assets/hero-light.svg" alt="Hero Banner" width="880" />
+
+        <div class="row-wrap">
+          <a class="social-link" href="https://github.com/yashk40" target="_blank" rel="noreferrer"><img data-asset="social-github" src="./assets/social-github-light.svg" alt="GITHUB" width="206" /></a>
+          <a class="social-link" href="https://example.com" target="_blank" rel="noreferrer"><img data-asset="social-portfolio" src="./assets/social-portfolio-light.svg" alt="PORTFOLIO" width="206" /></a>
+          <a class="social-link" href="https://x.com/your-username" target="_blank" rel="noreferrer"><img data-asset="social-twitter" src="./assets/social-twitter-light.svg" alt="X / TWITTER" width="206" /></a>
+          <a class="social-link" href="mailto:hello@example.com" target="_blank" rel="noreferrer"><img data-asset="social-email" src="./assets/social-email-light.svg" alt="EMAIL ME" width="206" /></a>
+        </div>
+
+        <img data-asset="bento" src="./assets/bento-light.svg" alt="What I Do and Currently" width="880" />
+        <img data-asset="stack" src="./assets/stack-light.svg" alt="Tech Stack" width="880" />
+
+        <h3 class="section-title">⚡ FEATURED BUILDS</h3>
+        <div class="row-wrap">
+          <a class="project-link" href="https://github.com/your-username/brutalkit-ui" target="_blank" rel="noreferrer"><img data-asset="project-1" src="./assets/project-1-light.svg" alt="BrutalKit UI" width="426" /></a>
+          <a class="project-link" href="https://github.com/your-username/pulse-cli" target="_blank" rel="noreferrer"><img data-asset="project-2" src="./assets/project-2-light.svg" alt="PulseCLI" width="426" /></a>
+          <a class="project-link" href="https://github.com/your-username/snapgraph" target="_blank" rel="noreferrer"><img data-asset="project-3" src="./assets/project-3-light.svg" alt="SnapGraph" width="426" /></a>
+          <a class="project-link" href="https://github.com/your-username/docklight" target="_blank" rel="noreferrer"><img data-asset="project-4" src="./assets/project-4-light.svg" alt="DockLight" width="426" /></a>
+        </div>
+
+        <img data-asset="stats" src="./assets/stats-light.svg" alt="Telemetry and Stats" width="880" />
+        <a href="mailto:hello@example.com" target="_blank" rel="noreferrer">
+          <img data-asset="footer" src="./assets/footer-light.svg" alt="Footer CTA" width="880" />
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const shell = document.getElementById("shell");
+    const themeBtn = document.getElementById("themeBtn");
+    const viewportBtn = document.getElementById("viewportBtn");
+
+    function applyTheme(mode) {
+      root.setAttribute("data-theme", mode);
+      document.querySelectorAll("img[data-asset]").forEach((img) => {
+        const asset = img.getAttribute("data-asset");
+        img.setAttribute("src", "./assets/" + asset + "-" + mode + ".svg");
+      });
+      themeBtn.textContent = mode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+      themeBtn.classList.toggle("active", mode === "dark");
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    viewportBtn.addEventListener("click", () => {
+      const isMobile = shell.classList.toggle("mobile");
+      viewportBtn.textContent = isMobile ? "Desktop View (1240px)" : "Mobile View (420px)";
+      viewportBtn.classList.toggle("active", isMobile);
+    });
+  </script>
+</body>
+</html>

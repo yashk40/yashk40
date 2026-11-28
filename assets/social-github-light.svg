@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="54" viewBox="0 0 206 54" role="img" aria-label="GITHUB Link Button">
+  <title>GITHUB Link Button</title>
+  
+  
+  
+  <rect x="8" y="8" width="192" height="40" rx="3" fill="#111111" />
+  <rect x="3" y="3" width="192" height="40" rx="3" fill="#FFE600" stroke="#111111" stroke-width="2.5" />
+  <g transform="translate(16, 15)"><path d="M5.5 4.5L1.5 8l4 3.5M10.5 4.5L14.5 8l-4 3.5M9 3l-2 10" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></g>
+  <text x="41" y="27" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="900" fill="#111111">GITHUB</text>
+  <text x="180" y="27" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="900" fill="#111111">↗</text>
+  
+</svg>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="344" viewBox="0 0 880 344" role="img" aria-label="YASH. Neo-Brutalist Hero Banner">
+  <title>YASH. Neo-Brutalist Hero Banner</title>
+  <defs>
+  
+    <pattern id="dotGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#FFFDF5" fill-opacity="0.12" />
+    </pattern>
+    <clipPath id="marqueeClip">
+      <rect x="8" y="282" width="850" height="42" />
+    </clipPath>
+  
+  </defs>
+  <style>
+  
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+    @keyframes marqueeSlide {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-891px); }
+    }
+    .cursor { animation: blinkCursor 1.05s steps(1, end) infinite; }
+    .pulse-dot { transform-origin: 48px 78px; animation: pulseDot 2s ease-in-out infinite; }
+    .marquee-track { animation: marqueeSlide 18s linear infinite; }
+  
+  </style>
+  
+  <rect x="14" y="14" width="854" height="320" rx="4" fill="#FFE600" />
+  <rect x="6" y="6" width="854" height="320" rx="4" fill="#16161D" stroke="#FFFDF5" stroke-width="3" />
+
+  <!-- Dot grid backdrop inside hero body -->
+  <rect x="8" y="46" width="850" height="234" fill="url(#dotGrid)" />
+
+  <!-- Top Window Title Bar -->
+  <rect x="6" y="6" width="854" height="40" rx="2" fill="#FFE600" stroke="#FFFDF5" stroke-width="3" />
+  <line x1="6" y1="46" x2="860" y2="46" stroke="#111111" stroke-width="3" />
+  <rect x="24" y="19" width="14" height="14" fill="#FF5E5B" stroke="#111111" stroke-width="2" />
+  <rect x="44" y="19" width="14" height="14" fill="#FFFDF5" stroke="#111111" stroke-width="2" />
+  <rect x="64" y="19" width="14" height="14" fill="#7BF1A8" stroke="#111111" stroke-width="2" />
+  <text x="96" y="31" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="800" fill="#111111">~/github/README.md</text>
+  <text x="840" y="31" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#111111">NEO-BRUTAL // v1.0</text>
+
+  <!-- Status Pill -->
+  <rect x="35" y="67" width="141" height="28" rx="2" fill="#FFFDF5" />
+  <rect x="32" y="64" width="141" height="28" rx="2" fill="#7BF1A8" stroke="#111111" stroke-width="2" />
+  <circle class="pulse-dot" cx="48" cy="78" r="5" fill="#16A34A" stroke="#111111" stroke-width="1.5" />
+  <text x="60" y="82" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">SHIPPING DAILY</text>
+
+  <!-- Handle Pill -->
+  <rect x="188" y="67" width="80" height="28" rx="2" fill="#FFFDF5" />
+  <rect x="185" y="64" width="80" height="28" rx="2" fill="#72DDF7" stroke="#111111" stroke-width="2" />
+  <text x="225" y="82" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">@yashk40</text>
+
+  <!-- Tilted Sticker -->
+  <g transform="rotate(-3 755 93)">
+    <rect x="676" y="78" width="166" height="38" rx="2" fill="#FFFDF5" />
+    <rect x="672" y="74" width="166" height="38" rx="2" fill="#FF5E5B" stroke="#111111" stroke-width="2.5" />
+    <text x="755" y="97" text-anchor="middle" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="900" fill="#111111">NO FLUFF. JUST CODE.</text>
+  </g>
+
+  <!-- Hero Headline -->
+  <text x="32" y="154" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="900" letter-spacing="-1.2" fill="#FFFDF5">HEY, I&apos;M YASH.</text>
+
+  <!-- Tagline + Blinking Cursor -->
+  <text x="32" y="194" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18" font-weight="800" fill="#FFFDF5">&gt; Full-Stack Builder &amp; Design-Obsessed Engineer<tspan class="cursor" fill="#FF5E5B"> █</tspan></text>
+
+  <!-- Bio Lines -->
+  <text x="32" y="228" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#C7C3B8">Crafting fast web products, developer tools, and unapologetically bold interfaces.</text>
+  <text x="32" y="251" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#C7C3B8">Obsessed with clean architecture, sharp typography, and shipping from zero to one.</text>
+
+  <!-- Geometric Brutalist Sparkle Accent -->
+  <g transform="translate(772, 194)">
+    <path d="M30 4 L37 23 L56 30 L37 37 L30 56 L23 37 L4 30 L23 23 Z" fill="#FFFDF5" transform="translate(4, 4)" />
+    <path d="M30 4 L37 23 L56 30 L37 37 L30 56 L23 37 L4 30 L23 23 Z" fill="#FFE600" stroke="#111111" stroke-width="2.5" stroke-linejoin="miter" />
+    <circle cx="30" cy="30" r="4.5" fill="#FF5E5B" stroke="#111111" stroke-width="2" />
+  </g>
+
+  <!-- Bottom Marquee Strip -->
+  <rect x="6" y="280" width="854" height="46" fill="#FFE600" stroke="#FFFDF5" stroke-width="3" />
+  <g clip-path="url(#marqueeClip)">
+    <g class="marquee-track">
+      <text x="0" y="308" textLength="891" lengthAdjust="spacing" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#111111">BUILDING PRODUCTS THAT STAND OUT  ★  OPEN TO COLLAB  ★  CODE • DESIGN • SHIP  ★  NEO-BRUTALISM EDITION  ★  </text>
+      <text x="891" y="308" textLength="891" lengthAdjust="spacing" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#111111">BUILDING PRODUCTS THAT STAND OUT  ★  OPEN TO COLLAB  ★  CODE • DESIGN • SHIP  ★  NEO-BRUTALISM EDITION  ★  </text>
+    </g>
+  </g>
+  
+</svg>

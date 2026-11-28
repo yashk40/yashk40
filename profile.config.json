@@ -1,0 +1,130 @@
+{
+  "username": "yashk40",
+  "displayName": "YASH.",
+  "handle": "@yashk40",
+  "tagline": "Full-Stack Builder & Design-Obsessed Engineer",
+  "status": "SHIPPING DAILY",
+  "stickerText": "NO FLUFF. JUST CODE.",
+  "bio": [
+    "Crafting fast web products, developer tools, and unapologetically bold interfaces.",
+    "Obsessed with clean architecture, sharp typography, and shipping from zero to one."
+  ],
+  "marqueeText": "BUILDING PRODUCTS THAT STAND OUT  ★  OPEN TO COLLAB  ★  CODE • DESIGN • SHIP  ★  NEO-BRUTALISM EDITION  ★  ",
+  "socials": [
+    {
+      "id": "github",
+      "label": "GITHUB",
+      "url": "https://github.com/yashk40",
+      "accent": "yellow",
+      "icon": "code"
+    },
+    {
+      "id": "portfolio",
+      "label": "PORTFOLIO",
+      "url": "https://example.com",
+      "accent": "mint",
+      "icon": "globe"
+    },
+    {
+      "id": "twitter",
+      "label": "X / TWITTER",
+      "url": "https://x.com/your-username",
+      "accent": "sky",
+      "icon": "bolt"
+    },
+    {
+      "id": "email",
+      "label": "EMAIL ME",
+      "url": "mailto:hello@example.com",
+      "accent": "coral",
+      "icon": "mail"
+    }
+  ],
+  "about": [
+    "Designing & shipping full-stack web apps with zero bloat",
+    "Turning messy workflows into fast, tactile developer tools",
+    "Contributing to open source & experimenting with AI UI"
+  ],
+  "currently": [
+    { "key": "BUILDING", "value": "Aesthetic dev tools & OSS", "accent": "yellow" },
+    { "key": "EXPLORING", "value": "Local-first apps & Rust", "accent": "mint" },
+    { "key": "OFFLINE", "value": "Coffee, synthwave & gym", "accent": "coral" }
+  ],
+  "stack": [
+    {
+      "category": "FRONTEND",
+      "accent": "yellow",
+      "items": ["TypeScript", "React", "Next.js", "Tailwind", "Motion"]
+    },
+    {
+      "category": "BACKEND",
+      "accent": "mint",
+      "items": ["Node.js", "Python", "PostgreSQL", "Redis", "GraphQL"]
+    },
+    {
+      "category": "INFRA & TOOLS",
+      "accent": "coral",
+      "items": ["Docker", "GitHub Actions", "Cloudflare", "Linux", "Figma"]
+    }
+  ],
+  "projects": [
+    {
+      "code": "PROJECT_01",
+      "name": "BrutalKit UI",
+      "description": "Zero-runtime neo-brutalist component primitives with accessible keyboard physics.",
+      "language": "TypeScript",
+      "stars": 148,
+      "tags": ["React", "CSS", "A11y"],
+      "accent": "yellow",
+      "url": "https://github.com/your-username/brutalkit-ui"
+    },
+    {
+      "code": "PROJECT_02",
+      "name": "PulseCLI",
+      "description": "Fast terminal telemetry & deployment tracker built for indie builders and small teams.",
+      "language": "Go",
+      "stars": 94,
+      "tags": ["CLI", "TUI", "DevTools"],
+      "accent": "coral",
+      "url": "https://github.com/your-username/pulse-cli"
+    },
+    {
+      "code": "PROJECT_03",
+      "name": "SnapGraph",
+      "description": "Instant SVG social cards and architectural diagrams generated straight from markdown.",
+      "language": "Node.js",
+      "stars": 67,
+      "tags": ["SVG", "Markdown", "Engine"],
+      "accent": "mint",
+      "url": "https://github.com/your-username/snapgraph"
+    },
+    {
+      "code": "PROJECT_04",
+      "name": "DockLight",
+      "description": "Lightweight local proxy & request inspector with keyboard-first diffing.",
+      "language": "Python",
+      "stars": 52,
+      "tags": ["HTTP", "Inspector", "FastAPI"],
+      "accent": "lilac",
+      "url": "https://github.com/your-username/docklight"
+    }
+  ],
+  "stats": {
+    "publicRepos": 28,
+    "totalStars": 361,
+    "followers": 142,
+    "focusScore": "99.4%"
+  },
+  "languages": [
+    { "name": "TypeScript", "percent": 46, "accent": "yellow" },
+    { "name": "Python", "percent": 24, "accent": "sky" },
+    { "name": "Go", "percent": 18, "accent": "mint" },
+    { "name": "Other", "percent": 12, "accent": "coral" }
+  ],
+  "footer": {
+    "headline": "GOT AN IDEA? LET'S BUILD SOMETHING LOUD.",
+    "subline": "Always down for sharp engineering, open-source collabs, and ambitious products.",
+    "ctaLabel": "SAY HI ->",
+    "ctaUrl": "mailto:hello@example.com"
+  }
+}
