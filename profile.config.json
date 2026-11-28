@@ -2,14 +2,14 @@
   "username": "yashk40",
   "displayName": "YASH.",
   "handle": "@yashk40",
-  "tagline": "Full-Stack Builder & Design-Obsessed Engineer",
+  "tagline": "Full-Stack JS Developer • React, Next.js, Node.js & FastAPI",
   "status": "SHIPPING DAILY",
   "stickerText": "NO FLUFF. JUST CODE.",
   "bio": [
-    "Crafting fast web products, developer tools, and unapologetically bold interfaces.",
-    "Obsessed with clean architecture, sharp typography, and shipping from zero to one."
+    "Building fast full-stack web apps, real-time WebRTC tools, and AI-powered developer products.",
+    "Specializing in React.js, Next.js, Node.js, Express.js, MongoDB, Firebase & REST APIs."
   ],
-  "marqueeText": "BUILDING PRODUCTS THAT STAND OUT  ★  OPEN TO COLLAB  ★  CODE • DESIGN • SHIP  ★  NEO-BRUTALISM EDITION  ★  ",
+  "marqueeText": "BUILDING PRODUCTS THAT STAND OUT  ★  MEET.IO • NEURA CDN • RES.AI  ★  REACT • NEXT.JS • NODE • FASTAPI  ★  ",
   "socials": [
     {
       "id": "github",
@@ -21,110 +21,114 @@
     {
       "id": "portfolio",
       "label": "PORTFOLIO",
-      "url": "https://example.com",
+      "url": "https://yashhhh.vercel.app/",
       "accent": "mint",
       "icon": "globe"
     },
     {
-      "id": "twitter",
-      "label": "X / TWITTER",
-      "url": "https://x.com/your-username",
+      "id": "meetio",
+      "label": "MEET.IO",
+      "url": "https://meet-ioo.vercel.app/",
       "accent": "sky",
       "icon": "bolt"
     },
     {
-      "id": "email",
-      "label": "EMAIL ME",
-      "url": "mailto:hello@example.com",
+      "id": "neuracdn",
+      "label": "NEURA CDN",
+      "url": "https://neuracdn.vercel.app",
       "accent": "coral",
-      "icon": "mail"
+      "icon": "globe"
     }
   ],
   "about": [
-    "Designing & shipping full-stack web apps with zero bloat",
-    "Turning messy workflows into fast, tactile developer tools",
-    "Contributing to open source & experimenting with AI UI"
+    "Building full-stack web apps with React, Next.js & Node.js",
+    "Shipping real-time WebRTC & Socket.IO apps like Meet.io",
+    "Crafting AI developer tools & crisp Neo-Brutalist UIs"
   ],
   "currently": [
-    { "key": "BUILDING", "value": "Aesthetic dev tools & OSS", "accent": "yellow" },
-    { "key": "EXPLORING", "value": "Local-first apps & Rust", "accent": "mint" },
-    { "key": "OFFLINE", "value": "Coffee, synthwave & gym", "accent": "coral" }
+    { "key": "BUILDING", "value": "Meet.io (WebRTC + FastAPI)", "accent": "yellow" },
+    { "key": "SHIPPING", "value": "Neura CDN & Res.ai on Vercel", "accent": "mint" },
+    { "key": "STACK", "value": "React, Next.js, Node & Python", "accent": "coral" }
   ],
   "stack": [
     {
       "category": "FRONTEND",
       "accent": "yellow",
-      "items": ["TypeScript", "React", "Next.js", "Tailwind", "Motion"]
+      "items": ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind"]
     },
     {
       "category": "BACKEND",
       "accent": "mint",
-      "items": ["Node.js", "Python", "PostgreSQL", "Redis", "GraphQL"]
+      "items": ["Node.js", "Express.js", "FastAPI", "WebRTC", "Socket.IO"]
     },
     {
-      "category": "INFRA & TOOLS",
+      "category": "DATA & CLOUD",
       "accent": "coral",
-      "items": ["Docker", "GitHub Actions", "Cloudflare", "Linux", "Figma"]
+      "items": ["MongoDB", "PostgreSQL", "Firebase", "Supabase", "Docker"]
     }
   ],
   "projects": [
     {
-      "code": "PROJECT_01",
-      "name": "BrutalKit UI",
-      "description": "Zero-runtime neo-brutalist component primitives with accessible keyboard physics.",
-      "language": "TypeScript",
-      "stars": 148,
-      "tags": ["React", "CSS", "A11y"],
+      "code": "FEATURED_01",
+      "name": "Meet.io",
+      "description": "Real-time P2P video meetings & screen sharing in Neo-Brutalist style using WebRTC & FastAPI.",
+      "language": "JavaScript",
+      "stars": 0,
+      "tags": ["WebRTC", "FastAPI", "Socket.IO"],
       "accent": "yellow",
-      "url": "https://github.com/your-username/brutalkit-ui"
+      "url": "https://meet-ioo.vercel.app/",
+      "repoUrl": "https://github.com/yashk40/Meet.io"
     },
     {
-      "code": "PROJECT_02",
-      "name": "PulseCLI",
-      "description": "Fast terminal telemetry & deployment tracker built for indie builders and small teams.",
-      "language": "Go",
-      "stars": 94,
-      "tags": ["CLI", "TUI", "DevTools"],
+      "code": "FEATURED_02",
+      "name": "Neura CDN",
+      "description": "AI UI component & page generator with live split editor and one-click global CDN deployment.",
+      "language": "TypeScript",
+      "stars": 0,
+      "tags": ["Next.js", "React 19", "Firebase"],
       "accent": "coral",
-      "url": "https://github.com/your-username/pulse-cli"
+      "url": "https://neuracdn.vercel.app",
+      "repoUrl": "https://github.com/yashk40/Neuracdn"
     },
     {
-      "code": "PROJECT_03",
-      "name": "SnapGraph",
-      "description": "Instant SVG social cards and architectural diagrams generated straight from markdown.",
-      "language": "Node.js",
-      "stars": 67,
-      "tags": ["SVG", "Markdown", "Engine"],
+      "code": "FEATURED_03",
+      "name": "Res.ai",
+      "description": "ATS-ready AI resume tailoring with keyword match scoring, Supabase auth, and PDF/DOCX export.",
+      "language": "TypeScript",
+      "stars": 0,
+      "tags": ["Next.js", "FastAPI", "Supabase"],
       "accent": "mint",
-      "url": "https://github.com/your-username/snapgraph"
+      "url": "https://res-ai-eosin.vercel.app",
+      "repoUrl": "https://github.com/yashk40/Res.ai"
     },
     {
-      "code": "PROJECT_04",
-      "name": "DockLight",
-      "description": "Lightweight local proxy & request inspector with keyboard-first diffing.",
-      "language": "Python",
-      "stars": 52,
-      "tags": ["HTTP", "Inspector", "FastAPI"],
+      "code": "FEATURED_04",
+      "name": "Dynamic Island",
+      "description": "iPhone-style Dynamic Island widget for Windows desktop with GSAP animations & live media controls.",
+      "language": "JavaScript",
+      "stars": 2,
+      "tags": ["Electron", "GSAP", "Windows"],
       "accent": "lilac",
-      "url": "https://github.com/your-username/docklight"
+      "url": "https://github.com/yashk40/Dynamic-island",
+      "repoUrl": "https://github.com/yashk40/Dynamic-island"
     }
   ],
   "stats": {
-    "publicRepos": 28,
-    "totalStars": 361,
-    "followers": 142,
-    "focusScore": "99.4%"
+    "publicRepos": 17,
+    "totalStars": 3,
+    "followers": 1,
+    "focusScore": "16+ LIVE"
   },
   "languages": [
-    { "name": "TypeScript", "percent": 46, "accent": "yellow" },
-    { "name": "Python", "percent": 24, "accent": "sky" },
-    { "name": "Go", "percent": 18, "accent": "mint" },
-    { "name": "Other", "percent": 12, "accent": "coral" }
+    { "name": "JavaScript", "percent": 89, "accent": "yellow" },
+    { "name": "HTML", "percent": 6, "accent": "sky" },
+    { "name": "TypeScript", "percent": 4, "accent": "mint" },
+    { "name": "Other", "percent": 1, "accent": "coral" }
   ],
   "footer": {
     "headline": "GOT AN IDEA? LET'S BUILD SOMETHING LOUD.",
-    "subline": "Always down for sharp engineering, open-source collabs, and ambitious products.",
-    "ctaLabel": "SAY HI ->",
-    "ctaUrl": "mailto:hello@example.com"
+    "subline": "Check out my portfolio, live builds, and open-source repos at yashhhh.vercel.app.",
+    "ctaLabel": "PORTFOLIO ->",
+    "ctaUrl": "https://yashhhh.vercel.app/"
   }
 }

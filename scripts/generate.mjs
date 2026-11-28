@@ -26,6 +26,11 @@ async function main() {
   const config = shouldFetch ? await syncWithGitHub(rawConfig) : rawConfig;
 
   fs.mkdirSync(ASSETS_DIR, { recursive: true });
+  for (const existing of fs.readdirSync(ASSETS_DIR)) {
+    if (existing.endsWith(".svg")) {
+      fs.unlinkSync(path.join(ASSETS_DIR, existing));
+    }
+  }
 
   const generatedFiles = [];
 
@@ -90,7 +95,15 @@ function buildReadme(config) {
     const pairHtml = pair
       .map((p, offset) => linkedPicture(p.url, `project-${i + offset + 1}`, p.name, 426))
       .join("\n  ");
-    projectRows.push(`<p align="center">\n  ${pairHtml}\n</p>`);
+    const linksHtml = pair
+      .map((p) => {
+        const hasSeparateRepo = p.repoUrl && p.repoUrl !== p.url;
+        return hasSeparateRepo
+          ? `<b>${esc(p.name)}</b>: <a href="${esc(p.url)}">Live</a> · <a href="${esc(p.repoUrl)}">Repo</a>`
+          : `<b>${esc(p.name)}</b>: <a href="${esc(p.url)}">Repo</a>`;
+      })
+      .join(" &nbsp;|&nbsp; ");
+    projectRows.push(`<p align="center">\n  ${pairHtml}\n  <br/>\n  <sub>${linksHtml}</sub>\n</p>`);
   }
 
   const footerHref = config.footer?.ctaUrl || `https://github.com/${config.username || "your-username"}`;
@@ -150,6 +163,15 @@ function buildPreviewHtml(config) {
         `<a class="project-link" href="${esc(p.url)}" target="_blank" rel="noreferrer"><img data-asset="project-${idx + 1}" src="./assets/project-${idx + 1}-light.svg" alt="${esc(p.name)}" width="426" /></a>`
     )
     .join("\n          ");
+
+  const projectLinksHtml = (config.projects || [])
+    .map((p) => {
+      const hasSeparateRepo = p.repoUrl && p.repoUrl !== p.url;
+      return hasSeparateRepo
+        ? `<strong>${esc(p.name)}</strong>: <a href="${esc(p.url)}" target="_blank" rel="noreferrer">Live</a> · <a href="${esc(p.repoUrl)}" target="_blank" rel="noreferrer">Repo</a>`
+        : `<strong>${esc(p.name)}</strong>: <a href="${esc(p.url)}" target="_blank" rel="noreferrer">Repo</a>`;
+    })
+    .join(" &nbsp;|&nbsp; ");
 
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -342,6 +364,7 @@ function buildPreviewHtml(config) {
         <div class="row-wrap">
           ${projectsHtml}
         </div>
+        <div style="font-size:12px;color:var(--gh-muted);text-align:center;">${projectLinksHtml}</div>
 
         <img data-asset="stats" src="./assets/stats-light.svg" alt="Telemetry and Stats" width="880" />
         <a href="${esc(config.footer?.ctaUrl || "#")}" target="_blank" rel="noreferrer">

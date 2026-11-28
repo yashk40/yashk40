@@ -488,6 +488,8 @@ export function renderProjectCard(project, index, theme) {
 
   const ctaFill = theme.mode === "dark" ? headerAccent : "#111111";
   const ctaText = theme.mode === "dark" ? "#111111" : "#FFE600";
+  const isLiveDemo = Boolean(project.url && project.repoUrl && project.url !== project.repoUrl);
+  const ctaWord = isLiveDemo ? "LIVE ↗" : "VIEW ↗";
 
   const body = `
   ${brutalistBox({
@@ -517,7 +519,7 @@ export function renderProjectCard(project, index, theme) {
 
   <rect x="${ctaX + 3}" y="${boxY + 165}" width="${ctaW}" height="28" rx="2" fill="${theme.mode === "dark" ? "#FFFDF5" : headerAccent}" />
   <rect x="${ctaX}" y="${boxY + 162}" width="${ctaW}" height="28" rx="2" fill="${ctaFill}" stroke="${theme.border}" stroke-width="2" />
-  <text x="${ctaX + ctaW / 2}" y="${boxY + 180}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="${ctaText}">VIEW ↗</text>
+  <text x="${ctaX + ctaW / 2}" y="${boxY + 180}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="${ctaText}">${ctaWord}</text>
   `;
 
   return svgDocument({

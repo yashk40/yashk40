@@ -16,25 +16,25 @@
   <img alt="GITHUB" src="./assets/social-github-light.svg" width="206" />
 </picture>
 </a>
-  <a href="https://example.com">
+  <a href="https://yashhhh.vercel.app/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/social-portfolio-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/social-portfolio-light.svg" />
   <img alt="PORTFOLIO" src="./assets/social-portfolio-light.svg" width="206" />
 </picture>
 </a>
-  <a href="https://x.com/your-username">
+  <a href="https://meet-ioo.vercel.app/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/social-twitter-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/social-twitter-light.svg" />
-  <img alt="X / TWITTER" src="./assets/social-twitter-light.svg" width="206" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/social-meetio-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/social-meetio-light.svg" />
+  <img alt="MEET.IO" src="./assets/social-meetio-light.svg" width="206" />
 </picture>
 </a>
-  <a href="mailto:hello@example.com">
+  <a href="https://neuracdn.vercel.app">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/social-email-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/social-email-light.svg" />
-  <img alt="EMAIL ME" src="./assets/social-email-light.svg" width="206" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/social-neuracdn-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/social-neuracdn-light.svg" />
+  <img alt="NEURA CDN" src="./assets/social-neuracdn-light.svg" width="206" />
 </picture>
 </a>
 </p>
@@ -60,37 +60,41 @@
 <h3 align="center">⚡ FEATURED BUILDS</h3>
 
 <p align="center">
-  <a href="https://github.com/your-username/brutalkit-ui">
+  <a href="https://meet-ioo.vercel.app/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/project-1-light.svg" />
-  <img alt="BrutalKit UI" src="./assets/project-1-light.svg" width="426" />
+  <img alt="Meet.io" src="./assets/project-1-light.svg" width="426" />
 </picture>
 </a>
-  <a href="https://github.com/your-username/pulse-cli">
+  <a href="https://neuracdn.vercel.app">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/project-2-light.svg" />
-  <img alt="PulseCLI" src="./assets/project-2-light.svg" width="426" />
+  <img alt="Neura CDN" src="./assets/project-2-light.svg" width="426" />
 </picture>
 </a>
+  <br/>
+  <sub><b>Meet.io</b>: <a href="https://meet-ioo.vercel.app/">Live</a> · <a href="https://github.com/yashk40/Meet.io">Repo</a> &nbsp;|&nbsp; <b>Neura CDN</b>: <a href="https://neuracdn.vercel.app">Live</a> · <a href="https://github.com/yashk40/Neuracdn">Repo</a></sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/your-username/snapgraph">
+  <a href="https://res-ai-eosin.vercel.app">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/project-3-light.svg" />
-  <img alt="SnapGraph" src="./assets/project-3-light.svg" width="426" />
+  <img alt="Res.ai" src="./assets/project-3-light.svg" width="426" />
 </picture>
 </a>
-  <a href="https://github.com/your-username/docklight">
+  <a href="https://github.com/yashk40/Dynamic-island">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/project-4-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/project-4-light.svg" />
-  <img alt="DockLight" src="./assets/project-4-light.svg" width="426" />
+  <img alt="Dynamic Island" src="./assets/project-4-light.svg" width="426" />
 </picture>
 </a>
+  <br/>
+  <sub><b>Res.ai</b>: <a href="https://res-ai-eosin.vercel.app">Live</a> · <a href="https://github.com/yashk40/Res.ai">Repo</a> &nbsp;|&nbsp; <b>Dynamic Island</b>: <a href="https://github.com/yashk40/Dynamic-island">Repo</a></sub>
 </p>
 
 <div align="center">
@@ -105,7 +109,7 @@
 
 <br/>
 
-<a href="mailto:hello@example.com">
+<a href="https://yashhhh.vercel.app/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
