@@ -47,19 +47,19 @@
       "items": ["JavaScript", "TypeScript", "Python", "C++", "SQL", "HTML/CSS"]
     },
     {
-      "category": "FRONTEND & UI",
+      "category": "FRONTEND",
       "accent": "sky",
-      "items": ["React.js", "Next.js", "React Native (Expo)", "Tailwind CSS", "ShadCN/UI", "Bootstrap", "GSAP", "Electron"]
+      "items": ["React.js", "Next.js", "React Native", "Tailwind CSS", "ShadCN/UI", "Bootstrap", "GSAP", "Electron"]
     },
     {
-      "category": "BACKEND & API",
+      "category": "BACKEND",
       "accent": "mint",
-      "items": ["Node.js", "Express.js", "FastAPI", "WebRTC", "Socket.IO", "REST API Design", "HMAC Auth", "CORS & API Security"]
+      "items": ["Node.js", "Express.js", "FastAPI", "WebRTC", "Socket.IO", "REST APIs", "HMAC Auth", "CORS"]
     },
     {
       "category": "DATABASES",
       "accent": "lilac",
-      "items": ["MongoDB", "PostgreSQL", "MySQL", "Firebase Firestore", "Prisma", "Supabase", "Schema Design"]
+      "items": ["MongoDB", "PostgreSQL", "MySQL", "Firestore", "Prisma", "Supabase", "Schema Design"]
     },
     {
       "category": "CLOUD & DEVOPS",
@@ -67,9 +67,9 @@
       "items": ["Cloudflare Workers", "Cloudflare R2", "AWS S3", "Firebase", "Docker", "Vercel"]
     },
     {
-      "category": "INTEGRATIONS & CS",
+      "category": "APIS & TOOLS",
       "accent": "yellow",
-      "items": ["OpenAI API", "Anthropic API", "Razorpay", "Telegram Bot API", "NewsAPI", "Postman", "Git & GitHub", "Cursor", "DSA", "Agile"]
+      "items": ["OpenAI", "Anthropic", "Razorpay", "Telegram Bot", "NewsAPI", "Postman", "Git/GitHub", "Cursor", "DSA"]
     }
   ],
   "projects": [

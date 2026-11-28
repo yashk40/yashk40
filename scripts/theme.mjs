@@ -163,6 +163,14 @@ export function brutalistBox({
 }
 
 /**
+ * Computes pill width from label typography and padding.
+ */
+export function measurePillWidth(label, { fontSize = 12, padX = 12, mono = true, bold = true, minWidth = 36 } = {}) {
+  const textW = estimateTextWidth(label, fontSize, { mono, bold });
+  return Math.max(minWidth, textW + padX * 2);
+}
+
+/**
  * Renders a Neo-Brutalist pill or chip with optional hard shadow.
  * Text inside colored pills always uses dark ink (#111111) for maximum contrast.
  */
@@ -179,10 +187,10 @@ export function pill({
   padX = 12,
   shadowOffset = 3,
   mono = true,
-  bold = true
+  bold = true,
+  minWidth = 36
 }) {
-  const textW = estimateTextWidth(label, fontSize, { mono, bold });
-  const w = Math.max(44, textW + padX * 2);
+  const w = measurePillWidth(label, { fontSize, padX, mono, bold, minWidth });
   const fontFamily = mono ? FONT_MONO : FONT_SANS;
   const textY = Math.round(y + h / 2 + fontSize * 0.35);
 
