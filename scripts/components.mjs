@@ -219,105 +219,7 @@ export function renderSocialButton(social, theme) {
 }
 
 /**
- * Generates the 2-column Bento Box SVG ("01 // WHAT I DO" + "02 // CURRENTLY") (880 x 244).
- */
-export function renderBento(config, theme) {
-  const width = 880;
-  const height = 244;
-  const cardW = 420;
-  const cardH = 228;
-  const leftX = 6;
-  const rightX = 446;
-  const cardY = 6;
-
-  const bulletColors = [theme.accents.yellow, theme.accents.coral, theme.accents.sky];
-  const aboutItems = (config.about || []).slice(0, 3);
-  const aboutMarkup = aboutItems.map((item, idx) => {
-    const rowY = cardY + 66 + idx * 52;
-    const lines = wrapText(item, 344, 13.5, 2, { bold: false });
-    const markerColor = bulletColors[idx % bulletColors.length];
-    return `
-      <rect x="${leftX + 22}" y="${rowY - 10}" width="12" height="12" fill="${markerColor}" stroke="#111111" stroke-width="2" />
-      <text x="${leftX + 46}" y="${rowY}" font-family="${FONT_SANS}" font-size="13.5" font-weight="700" fill="${theme.ink}">${esc(lines[0])}</text>
-      ${lines[1] ? `<text x="${leftX + 46}" y="${rowY + 18}" font-family="${FONT_SANS}" font-size="13.5" font-weight="700" fill="${theme.muted}">${esc(lines[1])}</text>` : ""}
-    `;
-  }).join("\n  ");
-
-  const currentItems = (config.currently || []).slice(0, 3);
-  const currentMarkup = currentItems.map((item, idx) => {
-    const rowY = cardY + 62 + idx * 52;
-    const keyLabel = truncateToWidth(String(item.key || "NOW").toUpperCase(), 88, 11, { mono: true, bold: true });
-    const keyPill = pill({
-      x: rightX + 22,
-      y: rowY,
-      label: keyLabel,
-      fill: resolveAccent(theme, item.accent),
-      stroke: "#111111",
-      shadow: theme.mode === "dark" ? "#FFFDF5" : "#111111",
-      fontSize: 11,
-      h: 28,
-      padX: 10,
-      shadowOffset: 3
-    });
-    const valX = rightX + 22 + keyPill.width + 14;
-    const valMaxW = rightX + cardW - valX - 18;
-    const valText = truncateToWidth(item.value || "", valMaxW, 13.5, { bold: true });
-    return `
-      ${keyPill.svg}
-      <text x="${valX}" y="${rowY + 19}" font-family="${FONT_SANS}" font-size="13.5" font-weight="700" fill="${theme.ink}">${esc(valText)}</text>
-    `;
-  }).join("\n  ");
-
-  const body = `
-  <!-- Left Card: What I Do -->
-  ${brutalistBox({
-    x: leftX,
-    y: cardY,
-    w: cardW,
-    h: cardH,
-    fill: theme.paper,
-    stroke: theme.border,
-    shadow: theme.shadow,
-    strokeWidth: 3,
-    shadowOffset: 6,
-    rx: 3
-  })}
-  <rect x="${leftX}" y="${cardY}" width="${cardW}" height="40" rx="2" fill="${theme.accents.mint}" stroke="${theme.border}" stroke-width="3" />
-  <line x1="${leftX}" y1="${cardY + 40}" x2="${leftX + cardW}" y2="${cardY + 40}" stroke="#111111" stroke-width="3" />
-  <text x="${leftX + 18}" y="${cardY + 25}" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="#111111">01 // WHAT I DO</text>
-  <text x="${leftX + cardW - 18}" y="${cardY + 25}" text-anchor="end" font-family="${FONT_MONO}" font-size="12" font-weight="800" fill="#111111">[+ ]</text>
-  ${aboutMarkup}
-
-  <!-- Right Card: Currently -->
-  ${brutalistBox({
-    x: rightX,
-    y: cardY,
-    w: cardW,
-    h: cardH,
-    fill: theme.paper,
-    stroke: theme.border,
-    shadow: theme.shadow,
-    strokeWidth: 3,
-    shadowOffset: 6,
-    rx: 3
-  })}
-  <rect x="${rightX}" y="${cardY}" width="${cardW}" height="40" rx="2" fill="${theme.accents.lilac}" stroke="${theme.border}" stroke-width="3" />
-  <line x1="${rightX}" y1="${cardY + 40}" x2="${rightX + cardW}" y2="${cardY + 40}" stroke="#111111" stroke-width="3" />
-  <text x="${rightX + 18}" y="${cardY + 25}" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="#111111">02 // CURRENTLY</text>
-  <text x="${rightX + cardW - 18}" y="${cardY + 25}" text-anchor="end" font-family="${FONT_MONO}" font-size="12" font-weight="800" fill="#111111">LIVE</text>
-  ${currentMarkup}
-  `;
-
-  return svgDocument({
-    width,
-    height,
-    title: "About and Currently Bento Cards",
-    body
-  });
-}
-
-/**
- * Generates the Tech Stack Grid SVG ("03 // TECH STACK & WEAPONS") (880 x 264).
+ * Generates the Tech Stack Grid SVG ("01 // TECH STACK & WEAPONS") (880 x 264).
  */
 export function renderStack(config, theme) {
   const width = 880;
@@ -397,7 +299,7 @@ export function renderStack(config, theme) {
   })}
   <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" rx="2" fill="${theme.accents.sky}" stroke="${theme.border}" stroke-width="3" />
   <line x1="${boxX}" y1="${boxY + 40}" x2="${boxX + boxW}" y2="${boxY + 40}" stroke="#111111" stroke-width="3" />
-  <text x="${boxX + 20}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="#111111">03 // TECH STACK &amp; WEAPONS</text>
+  <text x="${boxX + 20}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="#111111">01 // TECH STACK &amp; WEAPONS</text>
   ${headerPill.svg}
   ${rowsMarkup}
   `;
@@ -630,7 +532,7 @@ export function renderStats(config, theme) {
   })}
   <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" rx="2" fill="${theme.accents.coral}" stroke="${theme.border}" stroke-width="3" />
   <line x1="${boxX}" y1="${boxY + 40}" x2="${boxX + boxW}" y2="${boxY + 40}" stroke="#111111" stroke-width="3" />
-  <text x="${boxX + 20}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="#111111">04 // TELEMETRY &amp; OUTPUT</text>
+  <text x="${boxX + 20}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="#111111">02 // TELEMETRY &amp; OUTPUT</text>
   ${handlePill.svg}
 
   ${kpiMarkup}

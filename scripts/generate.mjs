@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  renderBento,
   renderFooter,
   renderHero,
   renderProjectCard,
@@ -37,7 +36,6 @@ async function main() {
   for (const mode of ["light", "dark"]) {
     const theme = THEMES[mode];
     writeSvg(`hero-${mode}.svg`, renderHero(config, theme), generatedFiles);
-    writeSvg(`bento-${mode}.svg`, renderBento(config, theme), generatedFiles);
     writeSvg(`stack-${mode}.svg`, renderStack(config, theme), generatedFiles);
     writeSvg(`stats-${mode}.svg`, renderStats(config, theme), generatedFiles);
     writeSvg(`footer-${mode}.svg`, renderFooter(config, theme), generatedFiles);
@@ -95,15 +93,7 @@ function buildReadme(config) {
     const pairHtml = pair
       .map((p, offset) => linkedPicture(p.url, `project-${i + offset + 1}`, p.name, 376))
       .join("&nbsp;");
-    const linksHtml = pair
-      .map((p) => {
-        const hasSeparateRepo = p.repoUrl && p.repoUrl !== p.url;
-        return hasSeparateRepo
-          ? `<b>${esc(p.name)}</b>: <a href="${esc(p.url)}">Live</a> · <a href="${esc(p.repoUrl)}">Repo</a>`
-          : `<b>${esc(p.name)}</b>: <a href="${esc(p.url)}">Repo</a>`;
-      })
-      .join(" &nbsp;|&nbsp; ");
-    projectRows.push(`<p align="center">\n  ${pairHtml}\n  <br/>\n  <sub>${linksHtml}</sub>\n</p>`);
+    projectRows.push(`<p align="center">\n  ${pairHtml}\n</p>`);
   }
 
   const footerHref = config.footer?.ctaUrl || `https://github.com/${config.username || "your-username"}`;
@@ -117,10 +107,6 @@ ${pictureTag("hero", `${config.displayName || "Developer"} — Neo-Brutalist Git
 <p align="center">
   ${socials}
 </p>
-
-${pictureTag("bento", "What I Do & Currently", 760)}
-
-<br/>
 
 ${pictureTag("stack", "Tech Stack & Weapons", 760)}
 
@@ -167,19 +153,10 @@ function buildPreviewHtml(config) {
           `<a class="project-link" href="${esc(p.url)}" target="_blank" rel="noreferrer"><img data-asset="project-${i + offset + 1}" src="./assets/project-${i + offset + 1}-light.svg" alt="${esc(p.name)}" width="396" /></a>`
       )
       .join("\n          ");
-    const linksHtml = pair
-      .map((p) => {
-        const hasSeparateRepo = p.repoUrl && p.repoUrl !== p.url;
-        return hasSeparateRepo
-          ? `<strong>${esc(p.name)}</strong>: <a href="${esc(p.url)}" target="_blank" rel="noreferrer">Live</a> · <a href="${esc(p.repoUrl)}" target="_blank" rel="noreferrer">Repo</a>`
-          : `<strong>${esc(p.name)}</strong>: <a href="${esc(p.url)}" target="_blank" rel="noreferrer">Repo</a>`;
-      })
-      .join(" &nbsp;|&nbsp; ");
     projectRowsHtml.push(`
         <div class="row-wrap project-row">
           ${cardsHtml}
-        </div>
-        <div class="sub-links">${linksHtml}</div>`);
+        </div>`);
   }
 
   return `<!DOCTYPE html>
@@ -345,13 +322,6 @@ function buildPreviewHtml(config) {
     .gh-shell.mobile .project-row > a {
       flex: 1 1 100%;
     }
-    .sub-links {
-      font-size: 12px;
-      color: var(--gh-muted);
-      text-align: center;
-      margin-top: -6px;
-    }
-    .sub-links a { color: inherit; }
     .section-title {
       font-size: 16px;
       font-weight: 800;
@@ -396,7 +366,6 @@ function buildPreviewHtml(config) {
           ${socialsHtml}
         </div>
 
-        <img data-asset="bento" src="./assets/bento-light.svg" alt="What I Do and Currently" width="800" />
         <img data-asset="stack" src="./assets/stack-light.svg" alt="Tech Stack" width="800" />
 
         <h3 class="section-title">⚡ FEATURED BUILDS</h3>

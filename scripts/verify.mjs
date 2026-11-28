@@ -33,7 +33,6 @@ function main() {
   // 2. Verify expected counts match config
   const expectedBaseNames = [
     "hero",
-    "bento",
     "stack",
     "stats",
     "footer",

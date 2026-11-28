@@ -40,16 +40,6 @@
       "icon": "globe"
     }
   ],
-  "about": [
-    "Building full-stack web apps with React, Next.js & Node.js",
-    "Shipping real-time WebRTC & Socket.IO apps like Meet.io",
-    "Crafting AI developer tools & crisp Neo-Brutalist UIs"
-  ],
-  "currently": [
-    { "key": "BUILDING", "value": "Meet.io (WebRTC + FastAPI)", "accent": "yellow" },
-    { "key": "SHIPPING", "value": "Neura CDN & Res.ai on Vercel", "accent": "mint" },
-    { "key": "STACK", "value": "React, Next.js, Node & Python", "accent": "coral" }
-  ],
   "stack": [
     {
       "category": "FRONTEND",
