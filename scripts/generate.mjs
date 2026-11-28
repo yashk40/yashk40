@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,7 +33,7 @@ async function main() {
     }
   }
 
-  const generatedFiles = [];
+  const generatedFiles = {};
 
   for (const mode of ["light", "dark"]) {
     const theme = THEMES[mode];
@@ -51,41 +52,46 @@ async function main() {
     });
   }
 
-  fs.writeFileSync(README_PATH, buildReadme(config), "utf8");
+  fs.writeFileSync(README_PATH, buildReadme(config, generatedFiles), "utf8");
   fs.writeFileSync(PREVIEW_PATH, buildPreviewHtml(config), "utf8");
 
-  console.log(`[generate] Wrote ${generatedFiles.length} SVGs to assets/, README.md, and preview.html.`);
+  console.log(`[generate] Wrote ${Object.keys(generatedFiles).length} SVGs to assets/, README.md, and preview.html.`);
 }
 
 function writeSvg(filename, content, tracker) {
   const filePath = path.join(ASSETS_DIR, filename);
   fs.writeFileSync(filePath, content, "utf8");
-  tracker.push(filename);
+  tracker[filename] = crypto.createHash("sha1").update(content).digest("hex").slice(0, 8);
 }
 
 /**
  * Generates GitHub-safe <picture> block switching cleanly between Light and Dark SVG variants.
  */
-function pictureTag(name, alt, width) {
-  return [
+function pictureTag(name, alt, width, hashes = {}, inline = false) {
+  const darkFile = `${name}-dark.svg`;
+  const lightFile = `${name}-light.svg`;
+  const darkV = hashes[darkFile] ? `?v=${hashes[darkFile]}` : "";
+  const lightV = hashes[lightFile] ? `?v=${hashes[lightFile]}` : "";
+  const parts = [
     `<picture>`,
-    `  <source media="(prefers-color-scheme: dark)" srcset="./assets/${name}-dark.svg" />`,
-    `  <source media="(prefers-color-scheme: light)" srcset="./assets/${name}-light.svg" />`,
-    `  <img alt="${esc(alt)}" src="./assets/${name}-light.svg" width="${width}" />`,
+    `<source media="(prefers-color-scheme: dark)" srcset="./assets/${darkFile}${darkV}" />`,
+    `<source media="(prefers-color-scheme: light)" srcset="./assets/${lightFile}${lightV}" />`,
+    `<img alt="${esc(alt)}" src="./assets/${lightFile}${lightV}" width="${width}" />`,
     `</picture>`
-  ].join("\n");
+  ];
+  return inline ? parts.join("") : parts.join("\n  ").replace("  </picture>", "</picture>").replace("<picture>\n  ", "<picture>\n  ");
 }
 
-function linkedPicture(href, name, alt, width) {
-  return `<a href="${esc(href)}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${name}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/${name}-light.svg" /><img alt="${esc(alt)}" src="./assets/${name}-light.svg" width="${width}" /></picture></a>`;
+function linkedPicture(href, name, alt, width, hashes = {}) {
+  return `<a href="${esc(href)}">${pictureTag(name, alt, width, hashes, true)}</a>`;
 }
 
 /**
  * Builds the final GitHub Profile README.md using GitHub-safe HTML layout + <picture> SVG blocks.
  */
-function buildReadme(config) {
+function buildReadme(config, hashes = {}) {
   const socials = (config.socials || [])
-    .map((s) => linkedPicture(s.url, `social-${s.id}`, s.label, 185))
+    .map((s) => linkedPicture(s.url, `social-${s.id}`, s.label, 191, hashes))
     .join("&nbsp;");
 
   const projects = config.projects || [];
@@ -93,7 +99,7 @@ function buildReadme(config) {
   for (let i = 0; i < projects.length; i += 2) {
     const pair = projects.slice(i, i + 2);
     const pairHtml = pair
-      .map((p, offset) => linkedPicture(p.url, `project-${i + offset + 1}`, p.name, 376))
+      .map((p, offset) => linkedPicture(p.url, `project-${i + offset + 1}`, p.name, 386, hashes))
       .join("&nbsp;");
     projectRows.push(`<p align="center">\n  ${pairHtml}\n</p>`);
   }
@@ -104,17 +110,17 @@ function buildReadme(config) {
 
 <div align="center">
 
-${pictureTag("hero", `${config.displayName || "Developer"} — Neo-Brutalist GitHub Profile`, 760)}
+${pictureTag("hero", `${config.displayName || "Developer"} — Neo-Brutalist GitHub Profile`, 780, hashes)}
 
 <p align="center">
   ${socials}
 </p>
 
-${pictureTag("stack", "Tech Stack & Weapons", 760)}
+${pictureTag("stack", "Tech Stack & Weapons", 780, hashes)}
 
 <br/>
 
-${pictureTag("builds-header", "02 // Featured Builds", 760)}
+${pictureTag("builds-header", "02 // Featured Builds", 780, hashes)}
 
 </div>
 
@@ -124,11 +130,11 @@ ${projectRows.join("\n\n")}
 
 <br/>
 
-${pictureTag("stats", "GitHub Telemetry & Top Languages", 760)}
+${pictureTag("stats", "GitHub Telemetry & Top Languages", 780, hashes)}
 
 <br/>
 
-${linkedPicture(footerHref, "footer", "Get in Touch", 760)}
+${linkedPicture(footerHref, "footer", "Get in Touch", 780, hashes)}
 
 </div>
 `;
@@ -253,14 +259,14 @@ function buildPreviewHtml(config) {
       width: 100%;
       aspect-ratio: 1;
       border-radius: 50%;
-      border: 3px solid #111111;
-      background: linear-gradient(135deg, #FFE600 0%, #FF5E5B 55%, #72DDF7 100%);
+      border: 2.5px solid #D4D4D8;
+      background: linear-gradient(135deg, #18181F 0%, #272732 60%, #FFE600 130%);
       display: grid;
       place-items: center;
       font-size: 64px;
       font-weight: 900;
-      color: #111111;
-      box-shadow: 5px 5px 0 #111111;
+      color: #FFE600;
+      box-shadow: 4px 4px 0 #2A2A35;
       margin-bottom: 16px;
     }
     .sidebar-name { font-size: 22px; font-weight: 800; margin: 0; }

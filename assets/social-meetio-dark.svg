@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="206" height="54" viewBox="0 0 206 54" role="img" aria-label="MEET.IO Link Button">
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="50" viewBox="0 0 206 50" role="img" aria-label="MEET.IO Link Button">
   <title>MEET.IO Link Button</title>
   
   
   
-  <rect x="8" y="8" width="192" height="40" rx="3" fill="#FFE600" />
-  <rect x="3" y="3" width="192" height="40" rx="3" fill="#72DDF7" stroke="#FFFDF5" stroke-width="2.5" />
-  <g transform="translate(16, 15)"><path d="M9.5 1.5L3 9h5l-1.5 5.5L13 7H8l1.5-5.5z" fill="#111111" stroke="#111111" stroke-width="1" stroke-linejoin="miter"/></g>
-  <text x="41" y="27" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="900" fill="#111111">MEET.IO</text>
-  <text x="180" y="27" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="900" fill="#111111">↗</text>
+  <rect x="7" y="7" width="193" height="38" rx="3" fill="#2A2A35" />
+  <rect x="3" y="3" width="193" height="38" rx="3" fill="#141419" stroke="#D4D4D8" stroke-width="2" />
+  <rect x="16" y="16" width="10" height="10" rx="1" fill="#FF4D4D" stroke="#111111" stroke-width="1.5" />
+  <text x="38" y="26" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="900" fill="#F4F4F0">MEET.IO</text>
+  <text x="182" y="26" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#F4F4F0">↗</text>
   
 </svg>

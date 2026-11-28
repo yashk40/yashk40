@@ -1,5 +1,6 @@
 /**
- * Theme tokens, XML escaping, typography measurement, and shared Neo-Brutalism SVG primitives.
+ * Theme tokens, XML escaping, typography measurement, and shared Neo-Brutalist SVG primitives.
+ * Uses a disciplined Ink + Paper/Obsidian + Acid Yellow + Signal Red palette.
  */
 
 export const FONT_SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
@@ -8,44 +9,48 @@ export const FONT_MONO = "'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberati
 export const THEMES = {
   light: {
     mode: "light",
-    paper: "#FFFDF5",
-    surfaceAlt: "#F5F0DF",
+    paper: "#FFFDF7",
+    surfaceAlt: "#F4F1E8",
+    headerBg: "#F4F1E8",
+    chipBg: "#FFFFFF",
+    chipBorder: "#111111",
     ink: "#111111",
-    muted: "#3A3A3A",
+    muted: "#4B5563",
     border: "#111111",
     shadow: "#111111",
-    dotOpacity: "0.10",
-    marqueeBg: "#111111",
-    marqueeFg: "#FFE600",
+    dotOpacity: "0.09",
     kpiCardBg: "#FFFFFF",
     accents: {
       yellow: "#FFE600",
-      coral: "#FF5E5B",
-      mint: "#7BF1A8",
-      sky: "#72DDF7",
-      lilac: "#D8BBFF",
-      cream: "#FFFDF5"
+      coral: "#FF4D4D",
+      mint: "#FFE600",
+      sky: "#111111",
+      lilac: "#FF4D4D",
+      cream: "#FFFDF7",
+      slate: "#52525B"
     }
   },
   dark: {
     mode: "dark",
-    paper: "#16161D",
-    surfaceAlt: "#20202A",
-    ink: "#FFFDF5",
-    muted: "#C7C3B8",
-    border: "#FFFDF5",
-    shadow: "#FFE600",
-    dotOpacity: "0.12",
-    marqueeBg: "#FFE600",
-    marqueeFg: "#111111",
-    kpiCardBg: "#1E1E28",
+    paper: "#141419",
+    surfaceAlt: "#1D1D24",
+    headerBg: "#1B1B22",
+    chipBg: "#1E1E26",
+    chipBorder: "#3A3A46",
+    ink: "#F4F4F0",
+    muted: "#A1A1AA",
+    border: "#D4D4D8",
+    shadow: "#2A2A35",
+    dotOpacity: "0.10",
+    kpiCardBg: "#1A1A22",
     accents: {
       yellow: "#FFE600",
-      coral: "#FF5E5B",
-      mint: "#7BF1A8",
-      sky: "#72DDF7",
-      lilac: "#D8BBFF",
-      cream: "#FFFDF5"
+      coral: "#FF4D4D",
+      mint: "#FFE600",
+      sky: "#F4F4F0",
+      lilac: "#FF4D4D",
+      cream: "#F4F4F0",
+      slate: "#71717A"
     }
   }
 };
@@ -74,7 +79,6 @@ export function resolveAccent(theme, accentKey = "yellow") {
 
 /**
  * Estimates rendered text width in SVG pixels without external layout engines.
- * Uses conservative per-character weights to prevent collisions or clipping.
  */
 export function estimateTextWidth(text, fontSize, { mono = false, bold = false } = {}) {
   const str = String(text ?? "");
@@ -142,7 +146,7 @@ export function truncateToWidth(text, maxWidth, fontSize, opts = {}) {
 }
 
 /**
- * Renders a Neo-Brutalist card shell (hard unblurred offset shadow + thick border box).
+ * Renders a Neo-Brutalist card shell (hard unblurred offset shadow + crisp border box).
  */
 export function brutalistBox({
   x,
@@ -152,7 +156,7 @@ export function brutalistBox({
   fill,
   stroke,
   shadow,
-  strokeWidth = 3,
+  strokeWidth = 2.5,
   shadowOffset = 6,
   rx = 3
 }) {
@@ -171,8 +175,7 @@ export function measurePillWidth(label, { fontSize = 12, padX = 12, mono = true,
 }
 
 /**
- * Renders a Neo-Brutalist pill or chip with optional hard shadow.
- * Text inside colored pills always uses dark ink (#111111) for maximum contrast.
+ * Renders a crisp Neo-Brutalist pill or chip with optional hard shadow.
  */
 export function pill({
   x,
@@ -185,7 +188,8 @@ export function pill({
   fontSize = 12,
   h = 28,
   padX = 12,
-  shadowOffset = 3,
+  shadowOffset = 0,
+  strokeWidth = 1.5,
   mono = true,
   bold = true,
   minWidth = 36
@@ -202,7 +206,7 @@ export function pill({
     width: w,
     svg: [
       shadowRect,
-      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2" />`,
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" />`,
       `<text x="${x + w / 2}" y="${textY}" text-anchor="middle" font-family="${fontFamily}" font-size="${fontSize}" font-weight="${bold ? 800 : 600}" fill="${textColor}">${esc(label)}</text>`
     ].filter(Boolean).join("\n  ")
   };
