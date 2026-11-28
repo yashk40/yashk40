@@ -18,11 +18,15 @@
   <img alt="Tech Stack &amp; Weapons" src="./assets/stack-light.svg" width="760" />
 </picture>
 
-</div>
-
 <br/>
 
-<h3 align="center">⚡ FEATURED BUILDS</h3>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/builds-header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/builds-header-light.svg" />
+  <img alt="02 // Featured Builds" src="./assets/builds-header-light.svg" width="760" />
+</picture>
+
+</div>
 
 <p align="center">
   <a href="https://meet-ioo.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-1-light.svg" /><img alt="Meet.io" src="./assets/project-1-light.svg" width="376" /></picture></a>&nbsp;<a href="https://neuracdn.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-2-light.svg" /><img alt="Neura CDN" src="./assets/project-2-light.svg" width="376" /></picture></a>

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  renderBuildsHeader,
   renderFooter,
   renderHero,
   renderProjectCard,
@@ -37,6 +38,7 @@ async function main() {
     const theme = THEMES[mode];
     writeSvg(`hero-${mode}.svg`, renderHero(config, theme), generatedFiles);
     writeSvg(`stack-${mode}.svg`, renderStack(config, theme), generatedFiles);
+    writeSvg(`builds-header-${mode}.svg`, renderBuildsHeader(config, theme), generatedFiles);
     writeSvg(`stats-${mode}.svg`, renderStats(config, theme), generatedFiles);
     writeSvg(`footer-${mode}.svg`, renderFooter(config, theme), generatedFiles);
 
@@ -110,11 +112,11 @@ ${pictureTag("hero", `${config.displayName || "Developer"} — Neo-Brutalist Git
 
 ${pictureTag("stack", "Tech Stack & Weapons", 760)}
 
-</div>
-
 <br/>
 
-<h3 align="center">⚡ FEATURED BUILDS</h3>
+${pictureTag("builds-header", "02 // Featured Builds", 760)}
+
+</div>
 
 ${projectRows.join("\n\n")}
 
@@ -322,12 +324,6 @@ function buildPreviewHtml(config) {
     .gh-shell.mobile .project-row > a {
       flex: 1 1 100%;
     }
-    .section-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      margin: 8px 0 0;
-    }
     @media (max-width: 960px) {
       .gh-shell { grid-template-columns: 1fr; }
     }
@@ -368,7 +364,7 @@ function buildPreviewHtml(config) {
 
         <img data-asset="stack" src="./assets/stack-light.svg" alt="Tech Stack" width="800" />
 
-        <h3 class="section-title">⚡ FEATURED BUILDS</h3>
+        <img data-asset="builds-header" src="./assets/builds-header-light.svg" alt="Featured Builds" width="800" />
         ${projectRowsHtml.join("\n")}
 
         <img data-asset="stats" src="./assets/stats-light.svg" alt="Telemetry and Stats" width="800" />

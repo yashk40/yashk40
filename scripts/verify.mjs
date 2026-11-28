@@ -34,6 +34,7 @@ function main() {
   const expectedBaseNames = [
     "hero",
     "stack",
+    "builds-header",
     "stats",
     "footer",
     ...(config.socials || []).map((s) => `social-${s.id}`),

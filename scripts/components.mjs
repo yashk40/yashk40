@@ -313,6 +313,60 @@ export function renderStack(config, theme) {
 }
 
 /**
+ * Generates a Neo-Brutalist section header strip for Featured Builds (880 x 62).
+ */
+export function renderBuildsHeader(config, theme) {
+  const width = 880;
+  const height = 62;
+  const boxX = 6;
+  const boxY = 6;
+  const boxW = 860;
+  const boxH = 44;
+
+  const count = (config.projects || []).length;
+  const badgeLabel = `${count} SHIPPED`;
+  const badgeW = Math.max(44, estimateTextWidth(badgeLabel, 11, { mono: true, bold: true }) + 22);
+  const badgePill = pill({
+    x: boxX + boxW - badgeW - 18,
+    y: boxY + 9,
+    label: badgeLabel,
+    fill: theme.accents.yellow,
+    stroke: "#111111",
+    shadow: "#111111",
+    fontSize: 11,
+    h: 26,
+    padX: 11,
+    shadowOffset: 2
+  });
+
+  const body = `
+  ${brutalistBox({
+    x: boxX,
+    y: boxY,
+    w: boxW,
+    h: boxH,
+    fill: theme.accents.lilac,
+    stroke: theme.border,
+    shadow: theme.shadow,
+    strokeWidth: 3,
+    shadowOffset: 6,
+    rx: 3
+  })}
+  <rect x="${boxX + 18}" y="${boxY + 11}" width="22" height="22" rx="2" fill="${theme.accents.yellow}" stroke="#111111" stroke-width="2" />
+  <path d="M${boxX + 31} ${boxY + 14} L${boxX + 24} ${boxY + 23} L${boxX + 29} ${boxY + 23} L${boxX + 27} ${boxY + 30} L${boxX + 34} ${boxY + 21} L${boxX + 29} ${boxY + 21} Z" fill="#111111" />
+  <text x="${boxX + 50}" y="${boxY + 27}" font-family="${FONT_MONO}" font-size="14" font-weight="900" fill="#111111">02 // FEATURED BUILDS</text>
+  ${badgePill.svg}
+  `;
+
+  return svgDocument({
+    width,
+    height,
+    title: "Featured Builds Header",
+    body
+  });
+}
+
+/**
  * Generates an individual clickable Featured Project Card SVG (426 x 226).
  */
 export function renderProjectCard(project, index, theme) {
@@ -532,7 +586,7 @@ export function renderStats(config, theme) {
   })}
   <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" rx="2" fill="${theme.accents.coral}" stroke="${theme.border}" stroke-width="3" />
   <line x1="${boxX}" y1="${boxY + 40}" x2="${boxX + boxW}" y2="${boxY + 40}" stroke="#111111" stroke-width="3" />
-  <text x="${boxX + 20}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="#111111">02 // TELEMETRY &amp; OUTPUT</text>
+  <text x="${boxX + 20}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13.5" font-weight="900" fill="#111111">03 // TELEMETRY &amp; OUTPUT</text>
   ${handlePill.svg}
 
   ${kpiMarkup}
