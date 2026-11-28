@@ -17,21 +17,21 @@
       <rect x="32" y="68" width="192" height="78" rx="2" fill="#FFE600" />
       <rect x="28" y="64" width="192" height="78" rx="2" fill="#1E1E28" stroke="#FFFDF5" stroke-width="2.5" />
       <rect x="28" y="64" width="192" height="9" fill="#FFE600" stroke="#FFFDF5" stroke-width="2" />
-      <text x="42" y="109" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#FFFDF5">28</text>
+      <text x="42" y="109" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#FFFDF5">17</text>
       <text x="42" y="129" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="800" fill="#C7C3B8">PUBLIC REPOS</text>
     
   
       <rect x="240" y="68" width="192" height="78" rx="2" fill="#FF5E5B" />
       <rect x="236" y="64" width="192" height="78" rx="2" fill="#1E1E28" stroke="#FFFDF5" stroke-width="2.5" />
       <rect x="236" y="64" width="192" height="9" fill="#FF5E5B" stroke="#FFFDF5" stroke-width="2" />
-      <text x="250" y="109" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#FFFDF5">361</text>
+      <text x="250" y="109" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#FFFDF5">3</text>
       <text x="250" y="129" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="800" fill="#C7C3B8">TOTAL STARS</text>
     
   
       <rect x="448" y="68" width="192" height="78" rx="2" fill="#7BF1A8" />
       <rect x="444" y="64" width="192" height="78" rx="2" fill="#1E1E28" stroke="#FFFDF5" stroke-width="2.5" />
       <rect x="444" y="64" width="192" height="9" fill="#7BF1A8" stroke="#FFFDF5" stroke-width="2" />
-      <text x="458" y="109" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#FFFDF5">142</text>
+      <text x="458" y="109" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="900" fill="#FFFDF5">1</text>
       <text x="458" y="129" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="800" fill="#C7C3B8">FOLLOWERS</text>
     
   
@@ -44,31 +44,31 @@
 
   <rect x="31" y="163" width="816" height="22" fill="#FFFDF5" />
   <g>
-    <rect x="28" y="160" width="375" height="22" fill="#FFE600" />
+    <rect x="28" y="160" width="726" height="22" fill="#FFE600" />
     
-    <rect x="403" y="160" width="196" height="22" fill="#72DDF7" />
-    <line x1="403" y1="160" x2="403" y2="182" stroke="#111111" stroke-width="2.5" />
-    <rect x="599" y="160" width="147" height="22" fill="#7BF1A8" />
-    <line x1="599" y1="160" x2="599" y2="182" stroke="#111111" stroke-width="2.5" />
-    <rect x="746" y="160" width="98" height="22" fill="#FF5E5B" />
-    <line x1="746" y1="160" x2="746" y2="182" stroke="#111111" stroke-width="2.5" />
+    <rect x="754" y="160" width="49" height="22" fill="#72DDF7" />
+    <line x1="754" y1="160" x2="754" y2="182" stroke="#111111" stroke-width="2.5" />
+    <rect x="803" y="160" width="33" height="22" fill="#7BF1A8" />
+    <line x1="803" y1="160" x2="803" y2="182" stroke="#111111" stroke-width="2.5" />
+    <rect x="836" y="160" width="8" height="22" fill="#FF5E5B" />
+    <line x1="836" y1="160" x2="836" y2="182" stroke="#111111" stroke-width="2.5" />
     <rect x="28" y="160" width="816" height="22" fill="none" stroke="#FFFDF5" stroke-width="2.5" />
   </g>
   
       <rect x="28" y="198" width="12" height="12" fill="#FFE600" stroke="#FFFDF5" stroke-width="2" />
-      <text x="48" y="208" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#FFFDF5">TypeScript 46%</text>
+      <text x="48" y="208" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#FFFDF5">JavaScript 89%</text>
     
   
       <rect x="232" y="198" width="12" height="12" fill="#72DDF7" stroke="#FFFDF5" stroke-width="2" />
-      <text x="252" y="208" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#FFFDF5">Python 24%</text>
+      <text x="252" y="208" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#FFFDF5">HTML 6%</text>
     
   
       <rect x="436" y="198" width="12" height="12" fill="#7BF1A8" stroke="#FFFDF5" stroke-width="2" />
-      <text x="456" y="208" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#FFFDF5">Go 18%</text>
+      <text x="456" y="208" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#FFFDF5">TypeScript 4%</text>
     
   
       <rect x="640" y="198" width="12" height="12" fill="#FF5E5B" stroke="#FFFDF5" stroke-width="2" />
-      <text x="660" y="208" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#FFFDF5">Other 12%</text>
+      <text x="660" y="208" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="800" fill="#FFFDF5">Other 1%</text>
     
   
 </svg>
