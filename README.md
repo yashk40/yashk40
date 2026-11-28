@@ -29,11 +29,7 @@
 </div>
 
 <p align="center">
-  <a href="https://meet-ioo.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-1-light.svg" /><img alt="Meet.io" src="./assets/project-1-light.svg" width="376" /></picture></a>&nbsp;<a href="https://neuracdn.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-2-light.svg" /><img alt="Neura CDN" src="./assets/project-2-light.svg" width="376" /></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://res-ai-eosin.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-3-light.svg" /><img alt="Res.ai" src="./assets/project-3-light.svg" width="376" /></picture></a>&nbsp;<a href="https://github.com/yashk40/Dynamic-island"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-4-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-4-light.svg" /><img alt="Dynamic Island" src="./assets/project-4-light.svg" width="376" /></picture></a>
+  <a href="https://meet-ioo.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-1-light.svg" /><img alt="Meet.io" src="./assets/project-1-light.svg" width="376" /></picture></a>&nbsp;<a href="https://github.com/yashk40/Dynamic-island"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-2-light.svg" /><img alt="Dynamic Island" src="./assets/project-2-light.svg" width="376" /></picture></a>
 </p>
 
 <div align="center">
