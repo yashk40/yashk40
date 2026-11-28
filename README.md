@@ -37,9 +37,9 @@
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg?v=1ec333e2" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg?v=75a5fcce" />
-  <img alt="GitHub Telemetry &amp; Top Languages" src="./assets/stats-light.svg?v=75a5fcce" width="780" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg?v=a8adec5c" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg?v=fdf3398a" />
+  <img alt="GitHub Telemetry &amp; Top Languages" src="./assets/stats-light.svg?v=fdf3398a" width="780" />
 </picture>
 
 <br/>
