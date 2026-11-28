@@ -108,6 +108,10 @@ function buildReadme(config) {
 
   const footerHref = config.footer?.ctaUrl || `https://github.com/${config.username || "your-username"}`;
 
+  const featuredSection = projectRows.length > 0
+    ? `\n<br/>\n\n<h3 align="center">⚡ FEATURED BUILDS</h3>\n\n${projectRows.join("\n\n")}\n`
+    : "";
+
   return `<!-- Auto-generated from profile.config.json via \`npm run generate\`. Edit profile.config.json to customize! -->
 
 <div align="center">
@@ -125,13 +129,7 @@ ${pictureTag("bento", "What I Do & Currently", 760)}
 ${pictureTag("stack", "Tech Stack & Weapons", 760)}
 
 </div>
-
-<br/>
-
-<h3 align="center">⚡ FEATURED BUILDS</h3>
-
-${projectRows.join("\n\n")}
-
+${featuredSection}
 <div align="center">
 
 <br/>
@@ -398,10 +396,7 @@ function buildPreviewHtml(config) {
 
         <img data-asset="bento" src="./assets/bento-light.svg" alt="What I Do and Currently" width="800" />
         <img data-asset="stack" src="./assets/stack-light.svg" alt="Tech Stack" width="800" />
-
-        <h3 class="section-title">⚡ FEATURED BUILDS</h3>
-        ${projectRowsHtml.join("\n")}
-
+${projectRowsHtml.length > 0 ? `\n        <h3 class="section-title">⚡ FEATURED BUILDS</h3>\n        ${projectRowsHtml.join("\n")}\n` : ""}
         <img data-asset="stats" src="./assets/stats-light.svg" alt="Telemetry and Stats" width="800" />
         <a href="${esc(config.footer?.ctaUrl || "#")}" target="_blank" rel="noreferrer">
           <img data-asset="footer" src="./assets/footer-light.svg" alt="Footer CTA" width="800" />

@@ -67,52 +67,7 @@
       "items": ["MongoDB", "PostgreSQL", "Firebase", "Supabase", "Docker"]
     }
   ],
-  "projects": [
-    {
-      "code": "FEATURED_01",
-      "name": "Meet.io",
-      "description": "Real-time P2P video meetings & screen sharing in Neo-Brutalist style using WebRTC & FastAPI.",
-      "language": "JavaScript",
-      "stars": 0,
-      "tags": ["WebRTC", "FastAPI", "Socket.IO"],
-      "accent": "yellow",
-      "url": "https://meet-ioo.vercel.app/",
-      "repoUrl": "https://github.com/yashk40/Meet.io"
-    },
-    {
-      "code": "FEATURED_02",
-      "name": "Neura CDN",
-      "description": "AI UI component & page generator with live split editor and one-click global CDN deployment.",
-      "language": "TypeScript",
-      "stars": 0,
-      "tags": ["Next.js", "React 19", "Firebase"],
-      "accent": "coral",
-      "url": "https://neuracdn.vercel.app",
-      "repoUrl": "https://github.com/yashk40/Neuracdn"
-    },
-    {
-      "code": "FEATURED_03",
-      "name": "Res.ai",
-      "description": "ATS-ready AI resume tailoring with keyword match scoring, Supabase auth, and PDF/DOCX export.",
-      "language": "TypeScript",
-      "stars": 0,
-      "tags": ["Next.js", "FastAPI", "Supabase"],
-      "accent": "mint",
-      "url": "https://res-ai-eosin.vercel.app",
-      "repoUrl": "https://github.com/yashk40/Res.ai"
-    },
-    {
-      "code": "FEATURED_04",
-      "name": "Dynamic Island",
-      "description": "iPhone-style Dynamic Island widget for Windows desktop with GSAP animations & live media controls.",
-      "language": "JavaScript",
-      "stars": 2,
-      "tags": ["Electron", "GSAP", "Windows"],
-      "accent": "lilac",
-      "url": "https://github.com/yashk40/Dynamic-island",
-      "repoUrl": "https://github.com/yashk40/Dynamic-island"
-    }
-  ],
+  "projects": [],
   "stats": {
     "publicRepos": 17,
     "totalStars": 3,
