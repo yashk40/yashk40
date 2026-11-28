@@ -39,10 +39,10 @@
     
 
   <g>
-    <rect x="28" y="156" width="726" height="20" fill="#FFE600" />
+    <rect x="28" y="156" width="734" height="20" fill="#FFE600" />
     
-    <rect x="754" y="156" width="49" height="20" fill="#FF4D4D" />
-    <line x1="754" y1="156" x2="754" y2="176" stroke="#FFFDF7" stroke-width="2" />
+    <rect x="762" y="156" width="41" height="20" fill="#FF4D4D" />
+    <line x1="762" y1="156" x2="762" y2="176" stroke="#FFFDF7" stroke-width="2" />
     <rect x="803" y="156" width="33" height="20" fill="#111111" />
     <line x1="803" y1="156" x2="803" y2="176" stroke="#FFFDF7" stroke-width="2" />
     <rect x="836" y="156" width="8" height="20" fill="#52525B" />
@@ -51,11 +51,11 @@
   </g>
   
       <rect x="28" y="190" width="11" height="11" fill="#FFE600" stroke="#111111" stroke-width="1.5" />
-      <text x="46" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">JavaScript 89%</text>
+      <text x="46" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">JavaScript 90%</text>
     
   
       <rect x="232" y="190" width="11" height="11" fill="#FF4D4D" stroke="#111111" stroke-width="1.5" />
-      <text x="250" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">HTML 6%</text>
+      <text x="250" y="200" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="800" fill="#111111">HTML 5%</text>
     
   
       <rect x="436" y="190" width="11" height="11" fill="#111111" stroke="#111111" stroke-width="1.5" />
