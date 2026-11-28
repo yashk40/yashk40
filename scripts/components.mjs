@@ -244,15 +244,15 @@ export function renderStack(config, theme) {
     shadowOffset: 2
   });
 
-  const catBoxW = 128;
-  const startX = boxX + 162;
+  const catBoxW = 134;
+  const startX = boxX + 168;
   const maxRight = boxX + boxW - 18;
-  const chipLineH = 30;
-  let currentY = boxY + 52;
+  const chipLineH = 34;
+  let currentY = boxY + 54;
 
   const rowsMarkup = rows.map((group, idx) => {
     const rowY = currentY;
-    const catLabel = truncateToWidth(String(group.category || "STACK").toUpperCase(), catBoxW - 12, 10.5, { mono: true, bold: true });
+    const catLabel = truncateToWidth(String(group.category || "STACK").toUpperCase(), catBoxW - 12, 11, { mono: true, bold: true });
     const catFill = resolveAccent(theme, group.accent);
 
     let cursorX = startX;
@@ -261,7 +261,7 @@ export function renderStack(config, theme) {
     const chipMarkup = [];
 
     for (const item of group.items || []) {
-      const chipW = measurePillWidth(item, { fontSize: 11, padX: 8, mono: true, bold: true, minWidth: 36 });
+      const chipW = measurePillWidth(item, { fontSize: 11.5, padX: 10, mono: true, bold: true, minWidth: 36 });
       if (cursorX > startX && cursorX + chipW > maxRight) {
         cursorX = startX;
         chipY += chipLineH;
@@ -275,34 +275,34 @@ export function renderStack(config, theme) {
         stroke: theme.border,
         shadow: theme.mode === "dark" ? catFill : "#111111",
         textColor: theme.ink,
-        fontSize: 11,
-        h: 24,
-        padX: 8,
+        fontSize: 11.5,
+        h: 27,
+        padX: 10,
         shadowOffset: 2,
         mono: true,
         bold: true,
         minWidth: 36
       });
       chipMarkup.push(chip.svg);
-      cursorX += chip.width + 7;
+      cursorX += chip.width + 9;
     }
 
-    const rowHeight = Math.max(32, linesUsed * chipLineH + 4);
+    const rowHeight = Math.max(38, linesUsed * chipLineH + 6);
     const divider = idx < rows.length - 1
       ? `<line x1="${boxX + 18}" y1="${rowY + rowHeight - 2}" x2="${boxX + boxW - 18}" y2="${rowY + rowHeight - 2}" stroke="${theme.ink}" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 3" />`
       : "";
-    currentY += rowHeight + 4;
+    currentY += rowHeight + 6;
 
     return `
-      <rect x="${boxX + 20}" y="${rowY + 2}" width="${catBoxW}" height="24" rx="2" fill="${theme.mode === "dark" ? "#FFFDF5" : "#111111"}" />
-      <rect x="${boxX + 18}" y="${rowY}" width="${catBoxW}" height="24" rx="2" fill="${catFill}" stroke="#111111" stroke-width="2" />
-      <text x="${boxX + 18 + catBoxW / 2}" y="${rowY + 16}" text-anchor="middle" font-family="${FONT_MONO}" font-size="10.5" font-weight="900" fill="#111111">${esc(catLabel)}</text>
+      <rect x="${boxX + 20}" y="${rowY + 2}" width="${catBoxW}" height="27" rx="2" fill="${theme.mode === "dark" ? "#FFFDF5" : "#111111"}" />
+      <rect x="${boxX + 18}" y="${rowY}" width="${catBoxW}" height="27" rx="2" fill="${catFill}" stroke="#111111" stroke-width="2" />
+      <text x="${boxX + 18 + catBoxW / 2}" y="${rowY + 18}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#111111">${esc(catLabel)}</text>
       ${chipMarkup.join("\n      ")}
       ${divider}
     `;
   }).join("\n  ");
 
-  const boxH = Math.max(100, currentY - boxY + 6);
+  const boxH = Math.max(100, currentY - boxY + 4);
   const height = boxH + 18;
 
   const body = `

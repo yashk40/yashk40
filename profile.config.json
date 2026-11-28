@@ -42,34 +42,19 @@
   ],
   "stack": [
     {
-      "category": "LANGUAGES",
-      "accent": "yellow",
-      "items": ["JavaScript", "TypeScript", "Python", "C++", "SQL", "HTML/CSS"]
-    },
-    {
       "category": "FRONTEND",
-      "accent": "sky",
-      "items": ["React.js", "Next.js", "React Native", "Tailwind CSS", "ShadCN/UI", "Bootstrap", "GSAP", "Electron"]
-    },
-    {
-      "category": "BACKEND",
-      "accent": "mint",
-      "items": ["Node.js", "Express.js", "FastAPI", "WebRTC", "Socket.IO", "REST APIs", "HMAC Auth", "CORS"]
-    },
-    {
-      "category": "DATABASES",
-      "accent": "lilac",
-      "items": ["MongoDB", "PostgreSQL", "MySQL", "Firestore", "Prisma", "Supabase", "Schema Design"]
-    },
-    {
-      "category": "CLOUD & DEVOPS",
-      "accent": "coral",
-      "items": ["Cloudflare Workers", "Cloudflare R2", "AWS S3", "Firebase", "Docker", "Vercel"]
-    },
-    {
-      "category": "APIS & TOOLS",
       "accent": "yellow",
-      "items": ["OpenAI", "Anthropic", "Razorpay", "Telegram Bot", "NewsAPI", "Postman", "Git/GitHub", "Cursor", "DSA"]
+      "items": ["React.js", "Next.js", "React Native", "TypeScript", "Tailwind CSS", "GSAP", "Bootstrap"]
+    },
+    {
+      "category": "BACKEND & DB",
+      "accent": "mint",
+      "items": ["Node.js", "Express.js", "Python", "FastAPI", "WebRTC", "MongoDB", "PostgreSQL"]
+    },
+    {
+      "category": "CLOUD & APPS",
+      "accent": "coral",
+      "items": ["Cloudflare R2", "AWS S3", "Firebase", "Supabase", "Docker", "Electron"]
     }
   ],
   "projects": [
