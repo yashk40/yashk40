@@ -219,17 +219,14 @@ export function renderSocialButton(social, theme) {
 }
 
 /**
- * Generates the Tech Stack Grid SVG ("01 // TECH STACK & WEAPONS") (880 x 264).
+ * Generates the Tech Stack Grid SVG ("01 // TECH STACK & WEAPONS") with automatic multi-line chip wrapping.
  */
 export function renderStack(config, theme) {
   const width = 880;
-  const rows = (config.stack || []).slice(0, 4);
-  const rowCount = Math.max(1, rows.length);
+  const rows = config.stack || [];
   const boxX = 6;
   const boxY = 6;
   const boxW = 860;
-  const boxH = 68 + rowCount * 58;
-  const height = boxH + 18;
 
   const headerLabel = "DAILY DRIVERS";
   const headerPillW = Math.max(44, estimateTextWidth(headerLabel, 11, { mono: true, bold: true }) + 22);
@@ -246,43 +243,65 @@ export function renderStack(config, theme) {
     shadowOffset: 2
   });
 
+  const catBoxW = 148;
+  const startX = boxX + 186;
+  const maxRight = boxX + boxW - 22;
+  const chipLineH = 40;
+  let currentY = boxY + 58;
+
   const rowsMarkup = rows.map((group, idx) => {
-    const rowY = boxY + 62 + idx * 58;
-    const catLabel = truncateToWidth(String(group.category || "STACK").toUpperCase(), 118, 11.5, { mono: true, bold: true });
+    const rowY = currentY;
+    const catLabel = truncateToWidth(String(group.category || "STACK").toUpperCase(), catBoxW - 14, 11, { mono: true, bold: true });
     const catFill = resolveAccent(theme, group.accent);
 
-    let cursorX = boxX + 182;
-    const maxRight = boxX + boxW - 22;
+    let cursorX = startX;
+    let chipY = rowY + 2;
+    let linesUsed = 1;
     const chipMarkup = [];
 
     for (const item of group.items || []) {
+      const chipW = Math.max(44, estimateTextWidth(item, 12, { mono: true, bold: true }) + 24);
+      if (cursorX > startX && cursorX + chipW > maxRight) {
+        cursorX = startX;
+        chipY += chipLineH;
+        linesUsed += 1;
+      }
       const chip = pill({
         x: cursorX,
-        y: rowY + 3,
+        y: chipY,
         label: item,
         fill: theme.mode === "dark" ? "#262632" : "#FFFFFF",
         stroke: theme.border,
         shadow: theme.mode === "dark" ? catFill : "#111111",
         textColor: theme.ink,
-        fontSize: 12.5,
-        h: 32,
-        padX: 13,
+        fontSize: 12,
+        h: 30,
+        padX: 12,
         shadowOffset: 3,
         mono: true,
         bold: true
       });
-      if (cursorX + chip.width > maxRight) break;
       chipMarkup.push(chip.svg);
-      cursorX += chip.width + 12;
+      cursorX += chip.width + 10;
     }
 
+    const rowHeight = Math.max(48, linesUsed * chipLineH + 10);
+    const divider = idx < rows.length - 1
+      ? `<line x1="${boxX + 20}" y1="${rowY + rowHeight - 2}" x2="${boxX + boxW - 20}" y2="${rowY + rowHeight - 2}" stroke="${theme.ink}" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="4 4" />`
+      : "";
+    currentY += rowHeight + 8;
+
     return `
-      <rect x="${boxX + 24}" y="${rowY + 3}" width="138" height="36" rx="2" fill="${theme.mode === "dark" ? "#FFFDF5" : "#111111"}" />
-      <rect x="${boxX + 21}" y="${rowY}" width="138" height="36" rx="2" fill="${catFill}" stroke="#111111" stroke-width="2" />
-      <text x="${boxX + 90}" y="${rowY + 22}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11.5" font-weight="900" fill="#111111">${esc(catLabel)}</text>
+      <rect x="${boxX + 23}" y="${rowY + 3}" width="${catBoxW}" height="34" rx="2" fill="${theme.mode === "dark" ? "#FFFDF5" : "#111111"}" />
+      <rect x="${boxX + 20}" y="${rowY}" width="${catBoxW}" height="34" rx="2" fill="${catFill}" stroke="#111111" stroke-width="2" />
+      <text x="${boxX + 20 + catBoxW / 2}" y="${rowY + 21}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#111111">${esc(catLabel)}</text>
       ${chipMarkup.join("\n      ")}
+      ${divider}
     `;
   }).join("\n  ");
+
+  const boxH = Math.max(120, currentY - boxY + 6);
+  const height = boxH + 18;
 
   const body = `
   ${brutalistBox({

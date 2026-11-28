@@ -23,7 +23,7 @@
     }
     @keyframes marqueeSlide {
       0% { transform: translateX(0px); }
-      100% { transform: translateX(-891px); }
+      100% { transform: translateX(-854px); }
     }
     .cursor { animation: blinkCursor 1.05s steps(1, end) infinite; }
     .pulse-dot { transform-origin: 48px 78px; animation: pulseDot 2s ease-in-out infinite; }
@@ -68,11 +68,11 @@
   <text x="32" y="154" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="900" letter-spacing="-1.2" fill="#FFFDF5">HEY, I&apos;M YASH.</text>
 
   <!-- Tagline + Blinking Cursor -->
-  <text x="32" y="194" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18" font-weight="800" fill="#FFFDF5">&gt; Full-Stack JS Developer • React, Next.js, Node.js &amp; FastAPI<tspan class="cursor" fill="#FF5E5B"> █</tspan></text>
+  <text x="32" y="194" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18" font-weight="800" fill="#FFFDF5">&gt; Full-Stack Builder • React, Next.js, FastAPI &amp; Electron<tspan class="cursor" fill="#FF5E5B"> █</tspan></text>
 
   <!-- Bio Lines -->
-  <text x="32" y="228" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#C7C3B8">Building fast full-stack web apps, real-time WebRTC tools, and AI-powered developer products.</text>
-  <text x="32" y="251" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#C7C3B8">Specializing in React.js, Next.js, Node.js, Express.js, MongoDB, Firebase &amp; REST APIs.</text>
+  <text x="32" y="228" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#C7C3B8">Building full-stack web &amp; desktop apps with React, Next.js, FastAPI, WebRTC &amp; Electron.</text>
+  <text x="32" y="251" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#C7C3B8">Working across Node.js, MongoDB, PostgreSQL, Firebase, Supabase &amp; Cloudflare R2.</text>
 
   <!-- Geometric Brutalist Sparkle Accent -->
   <g transform="translate(772, 194)">
@@ -85,8 +85,8 @@
   <rect x="6" y="280" width="854" height="46" fill="#FFE600" stroke="#FFFDF5" stroke-width="3" />
   <g clip-path="url(#marqueeClip)">
     <g class="marquee-track">
-      <text x="0" y="308" textLength="891" lengthAdjust="spacing" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#111111">BUILDING PRODUCTS THAT STAND OUT  ★  MEET.IO • NEURA CDN • RES.AI  ★  REACT • NEXT.JS • NODE • FASTAPI  ★  </text>
-      <text x="891" y="308" textLength="891" lengthAdjust="spacing" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#111111">BUILDING PRODUCTS THAT STAND OUT  ★  MEET.IO • NEURA CDN • RES.AI  ★  REACT • NEXT.JS • NODE • FASTAPI  ★  </text>
+      <text x="0" y="308" textLength="854" lengthAdjust="spacing" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#111111">FULL-STACK • PYTHON &amp; FASTAPI • ELECTRON &amp; GSAP • CLOUDFLARE R2 • WEBRTC • NEXT.JS  ★  </text>
+      <text x="854" y="308" textLength="854" lengthAdjust="spacing" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#111111">FULL-STACK • PYTHON &amp; FASTAPI • ELECTRON &amp; GSAP • CLOUDFLARE R2 • WEBRTC • NEXT.JS  ★  </text>
     </g>
   </g>
   

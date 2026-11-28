@@ -2,14 +2,14 @@
   "username": "yashk40",
   "displayName": "YASH.",
   "handle": "@yashk40",
-  "tagline": "Full-Stack JS Developer • React, Next.js, Node.js & FastAPI",
+  "tagline": "Full-Stack Builder • React, Next.js, FastAPI & Electron",
   "status": "SHIPPING DAILY",
   "stickerText": "NO FLUFF. JUST CODE.",
   "bio": [
-    "Building fast full-stack web apps, real-time WebRTC tools, and AI-powered developer products.",
-    "Specializing in React.js, Next.js, Node.js, Express.js, MongoDB, Firebase & REST APIs."
+    "Building full-stack web & desktop apps with React, Next.js, FastAPI, WebRTC & Electron.",
+    "Working across Node.js, MongoDB, PostgreSQL, Firebase, Supabase & Cloudflare R2."
   ],
-  "marqueeText": "BUILDING PRODUCTS THAT STAND OUT  ★  MEET.IO • NEURA CDN • RES.AI  ★  REACT • NEXT.JS • NODE • FASTAPI  ★  ",
+  "marqueeText": "FULL-STACK • PYTHON & FASTAPI • ELECTRON & GSAP • CLOUDFLARE R2 • WEBRTC • NEXT.JS  ★  ",
   "socials": [
     {
       "id": "github",
@@ -42,19 +42,34 @@
   ],
   "stack": [
     {
-      "category": "FRONTEND",
+      "category": "LANGUAGES",
       "accent": "yellow",
-      "items": ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind"]
+      "items": ["JavaScript", "TypeScript", "Python", "C++", "SQL", "HTML/CSS"]
     },
     {
-      "category": "BACKEND",
+      "category": "FRONTEND & UI",
+      "accent": "sky",
+      "items": ["React.js", "Next.js", "React Native (Expo)", "Tailwind CSS", "ShadCN/UI", "Bootstrap", "GSAP", "Electron"]
+    },
+    {
+      "category": "BACKEND & API",
       "accent": "mint",
-      "items": ["Node.js", "Express.js", "FastAPI", "WebRTC", "Socket.IO"]
+      "items": ["Node.js", "Express.js", "FastAPI", "WebRTC", "Socket.IO", "REST API Design", "HMAC Auth", "CORS & API Security"]
     },
     {
-      "category": "DATA & CLOUD",
+      "category": "DATABASES",
+      "accent": "lilac",
+      "items": ["MongoDB", "PostgreSQL", "MySQL", "Firebase Firestore", "Prisma", "Supabase", "Schema Design"]
+    },
+    {
+      "category": "CLOUD & DEVOPS",
       "accent": "coral",
-      "items": ["MongoDB", "PostgreSQL", "Firebase", "Supabase", "Docker"]
+      "items": ["Cloudflare Workers", "Cloudflare R2", "AWS S3", "Firebase", "Docker", "Vercel"]
+    },
+    {
+      "category": "INTEGRATIONS & CS",
+      "accent": "yellow",
+      "items": ["OpenAI API", "Anthropic API", "Razorpay", "Telegram Bot API", "NewsAPI", "Postman", "Git & GitHub", "Cursor", "DSA", "Agile"]
     }
   ],
   "projects": [

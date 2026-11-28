@@ -63,6 +63,20 @@ function main() {
     );
   }
 
+  // 4. Verify all configured stack items rendered inside stack-light.svg without clipping
+  const stackSvg = fs.readFileSync(path.join(ASSETS_DIR, "stack-light.svg"), "utf8");
+  for (const group of config.stack || []) {
+    for (const item of group.items || []) {
+      const escaped = item
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+      assert(stackSvg.includes(`>${escaped}</text>`), `Stack item omitted or overflowed in stack-light.svg: ${item}`);
+    }
+  }
+
   console.log(`[verify] Checked ${expectedBaseNames.length * 2} SVGs, ${uniqueRefs.length} README asset references, and preview.html — all passed.`);
 }
 
