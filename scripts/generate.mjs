@@ -127,8 +127,6 @@ ${pictureTag("hero", `${config.displayName || "Developer"} — Manga 2D GitHub P
 
 ${pictureTag("stack", "Tech Stack & Weapons", 780, hashes)}
 
-<br/>
-
 ${pictureTag("builds-header", "02 // Featured Builds", 780, hashes)}
 
 </div>
@@ -137,13 +135,9 @@ ${projectRows.join("\n\n")}
 
 <div align="center">
 
-<br/>
-
 ${pictureTag("stats", "GitHub Telemetry & Top Languages", 780, hashes)}
 
-${config.production ? `<br/>\n\n${linkedPicture(config.production.url || "https://imghosting.in", "production", `${config.production.domain || "imghosting.in"} — Production Cloudflare Analytics`, 780, hashes)}\n` : ""}
-<br/>
-
+${config.production ? `${linkedPicture(config.production.url || "https://imghosting.in", "production", `${config.production.domain || "imghosting.in"} — Production Cloudflare Analytics`, 780, hashes)}\n` : ""}
 ${linkedPicture(footerHref, "footer", "Get in Touch", 780, hashes)}
 
 </div>
@@ -307,7 +301,7 @@ function buildPreviewHtml(config) {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
     .readme-flow img {
       max-width: 100%;

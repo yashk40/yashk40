@@ -733,15 +733,15 @@ export function renderStats(config, theme) {
 }
 
 /**
- * Generates an animated Manga Cliffhanger CTA Footer Banner SVG (880 x 104).
+ * Generates an animated Manga Cliffhanger CTA Footer Banner SVG (880 x 94).
  */
 export function renderFooter(config, theme) {
   const width = 880;
-  const height = 104;
+  const height = 94;
   const boxX = 6;
-  const boxY = 6;
+  const boxY = 4;
   const boxW = 860;
-  const boxH = 86;
+  const boxH = 82;
   const crimson = theme.crimson;
 
   const footer = config.footer || {};
@@ -750,14 +750,14 @@ export function renderFooter(config, theme) {
   const ctaLabel = truncateToWidth(String(footer.ctaLabel || "PORTFOLIO ->").toUpperCase(), 120, 12, { mono: true, bold: true });
 
   const ctaX = boxX + boxW - 174;
-  const ctaY = boxY + 22;
+  const ctaY = boxY + 20;
   const ctaW = 150;
   const ctaH = 42;
 
   const style = `
     @keyframes arrowSlide {
-      0%, 100% { transform: translateX(0px); opacity: 0.7; }
-      50% { transform: translateX(6px); opacity: 1; }
+      0%, 100% { transform: translateX(0px); opacity: 0.75; }
+      50% { transform: translateX(4px); opacity: 1; }
     }
     .next-arrow { animation: arrowSlide 1.4s ease-in-out infinite; }
   `;
@@ -772,16 +772,16 @@ export function renderFooter(config, theme) {
     stroke: theme.border,
     shadow: theme.shadow,
     strokeWidth: 2.5,
-    shadowOffset: 5
+    shadowOffset: 4
   })}
 
   <!-- Slanted dark ink contrast panel -->
   <polygon points="${boxX},${boxY} ${boxX + 660},${boxY} ${boxX + 620},${boxY + boxH} ${boxX},${boxY + boxH}" fill="${theme.mode === "dark" ? "#14151D" : "#09090B"}" />
 
-  <text x="${boxX + 26}" y="${boxY + 24}" font-family="${FONT_MONO}" font-size="10.5" font-weight="900" fill="${crimson}">TO BE CONTINUED</text>
-  <text class="next-arrow" x="${boxX + 132}" y="${boxY + 24}" font-family="${FONT_MONO}" font-size="10.5" font-weight="900" fill="${crimson}">&gt;&gt;&gt;</text>
-  <text x="${boxX + 26}" y="${boxY + 48}" font-family="${FONT_SANS}" font-size="19" font-weight="900" letter-spacing="-0.4" fill="#FFFFFF">${esc(headline)}</text>
-  <text x="${boxX + 26}" y="${boxY + 70}" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="#D4D4D8">${esc(subline)}</text>
+  <text x="${boxX + 26}" y="${boxY + 22}" font-family="${FONT_MONO}" font-size="10.5" font-weight="900" fill="${crimson}">TO BE CONTINUED</text>
+  <text class="next-arrow" x="${boxX + 122}" y="${boxY + 22}" font-family="${FONT_MONO}" font-size="10.5" font-weight="900" fill="${crimson}">&gt;&gt;&gt;</text>
+  <text x="${boxX + 26}" y="${boxY + 46}" font-family="${FONT_SANS}" font-size="19" font-weight="900" letter-spacing="-0.4" fill="#FFFFFF">${esc(headline)}</text>
+  <text x="${boxX + 26}" y="${boxY + 67}" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="#D4D4D8">${esc(subline)}</text>
 
   <polygon points="${chamferPoints(ctaX + 3, ctaY + 3, ctaW, ctaH, 8)}" fill="#09090B" />
   <polygon points="${chamferPoints(ctaX, ctaY, ctaW, ctaH, 8)}" fill="#FFFFFF" stroke="#09090B" stroke-width="2" />

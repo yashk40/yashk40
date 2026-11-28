@@ -18,8 +18,6 @@
   <img alt="Tech Stack &amp; Weapons" src="./assets/stack-light.svg?v=b9b66979" width="780" />
 </picture>
 
-<br/>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/builds-header-dark.svg?v=2e99ec82" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/builds-header-light.svg?v=b07e874b" />
@@ -34,20 +32,14 @@
 
 <div align="center">
 
-<br/>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg?v=55e20c43" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg?v=3886b289" />
   <img alt="GitHub Telemetry &amp; Top Languages" src="./assets/stats-light.svg?v=3886b289" width="780" />
 </picture>
 
-<br/>
-
 <a href="https://imghosting.in"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/production-dark.svg?v=74a71c5f" /><source media="(prefers-color-scheme: light)" srcset="./assets/production-light.svg?v=9c2a668c" /><img alt="imghosting.in — Production Cloudflare Analytics" src="./assets/production-light.svg?v=9c2a668c" width="780" /></picture></a>
 
-<br/>
-
-<a href="https://yashhhh.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg?v=a82f96e8" /><source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg?v=31c45edf" /><img alt="Get in Touch" src="./assets/footer-light.svg?v=31c45edf" width="780" /></picture></a>
+<a href="https://yashhhh.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg?v=5593b274" /><source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg?v=54d10690" /><img alt="Get in Touch" src="./assets/footer-light.svg?v=54d10690" width="780" /></picture></a>
 
 </div>
