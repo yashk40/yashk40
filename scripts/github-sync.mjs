@@ -1,3 +1,7 @@
+import dns from "node:dns";
+
+dns.setDefaultResultOrder("ipv4first");
+
 /**
  * Optional GitHub REST API sync helper for live stats & top language breakdown.
  * Falls back gracefully when using placeholder username or offline.

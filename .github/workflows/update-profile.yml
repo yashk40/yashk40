@@ -1,15 +1,9 @@
-name: Update Neo-Brutalist Profile
+name: Update Profile & Cloudflare Analytics
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "profile.config.json"
-      - "scripts/**"
 
 permissions:
   contents: write
@@ -26,9 +20,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Generate profile SVGs and README
+      - name: Sync GitHub & Cloudflare GraphQL Analytics
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
         run: npm run sync
 
       - name: Commit updated assets if changed
@@ -39,6 +35,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: refresh neo-brutalist profile stats"
+            git commit -m "chore: refresh GitHub and Cloudflare analytics"
             git push
           fi

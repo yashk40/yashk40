@@ -93,6 +93,27 @@
     { "name": "TypeScript", "percent": 4, "accent": "mint" },
     { "name": "Other", "percent": 1, "accent": "coral" }
   ],
+  "production": {
+    "domain": "imghosting.in",
+    "zoneId": "dc2973b6015678d7350e91042b048dee",
+    "r2Bucket": "imghosting",
+    "url": "https://imghosting.in",
+    "tagline": "Production image hosting & CDN link platform powered by Cloudflare Edge & R2.",
+    "liveSynced": false,
+    "metrics": {
+      "requests30d": "--",
+      "visitors30d": "--",
+      "bandwidth30d": "--",
+      "cacheHitRate": "--"
+    },
+    "r2Metrics": {
+      "objects": "--",
+      "storage": "--",
+      "reads30d": "--",
+      "uploads30d": "--"
+    },
+    "dailyRequests": [18, 24, 21, 30, 27, 36, 42, 38, 49, 45, 58, 52, 64, 61]
+  },
   "footer": {
     "headline": "GOT AN IDEA? LET'S BUILD SOMETHING LOUD.",
     "subline": "Check out my portfolio, live builds, and open-source repos at yashhhh.vercel.app.",

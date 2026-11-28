@@ -6,11 +6,13 @@ import {
   renderBuildsHeader,
   renderFooter,
   renderHero,
+  renderProduction,
   renderProjectCard,
   renderSocialButton,
   renderStack,
   renderStats
 } from "./components.mjs";
+import { syncWithCloudflare } from "./cloudflare-sync.mjs";
 import { syncWithGitHub } from "./github-sync.mjs";
 import { THEMES, esc } from "./theme.mjs";
 
@@ -24,7 +26,11 @@ const PREVIEW_PATH = path.join(ROOT_DIR, "preview.html");
 async function main() {
   const shouldFetch = process.argv.includes("--fetch");
   const rawConfig = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"));
-  const config = shouldFetch ? await syncWithGitHub(rawConfig) : rawConfig;
+  let config = rawConfig;
+  if (shouldFetch) {
+    config = await syncWithGitHub(config);
+    config = await syncWithCloudflare(config);
+  }
 
   fs.mkdirSync(ASSETS_DIR, { recursive: true });
   for (const existing of fs.readdirSync(ASSETS_DIR)) {
@@ -41,6 +47,9 @@ async function main() {
     writeSvg(`stack-${mode}.svg`, renderStack(config, theme), generatedFiles);
     writeSvg(`builds-header-${mode}.svg`, renderBuildsHeader(config, theme), generatedFiles);
     writeSvg(`stats-${mode}.svg`, renderStats(config, theme), generatedFiles);
+    if (config.production) {
+      writeSvg(`production-${mode}.svg`, renderProduction(config, theme), generatedFiles);
+    }
     writeSvg(`footer-${mode}.svg`, renderFooter(config, theme), generatedFiles);
 
     for (const social of config.socials || []) {
@@ -110,7 +119,7 @@ function buildReadme(config, hashes = {}) {
 
 <div align="center">
 
-${pictureTag("hero", `${config.displayName || "Developer"} — Neo-Brutalist GitHub Profile`, 780, hashes)}
+${pictureTag("hero", `${config.displayName || "Developer"} — Manga 2D GitHub Profile`, 780, hashes)}
 
 <p align="center">
   ${socials}
@@ -132,6 +141,7 @@ ${projectRows.join("\n\n")}
 
 ${pictureTag("stats", "GitHub Telemetry & Top Languages", 780, hashes)}
 
+${config.production ? `<br/>\n\n${linkedPicture(config.production.url || "https://imghosting.in", "production", `${config.production.domain || "imghosting.in"} — Production Cloudflare Analytics`, 780, hashes)}\n` : ""}
 <br/>
 
 ${linkedPicture(footerHref, "footer", "Get in Touch", 780, hashes)}
@@ -374,6 +384,7 @@ function buildPreviewHtml(config) {
         ${projectRowsHtml.join("\n")}
 
         <img data-asset="stats" src="./assets/stats-light.svg" alt="Telemetry and Stats" width="800" />
+        ${config.production ? `<a href="${esc(config.production.url || "https://imghosting.in")}" target="_blank" rel="noreferrer"><img data-asset="production" src="./assets/production-light.svg" alt="Production Analytics" width="800" /></a>` : ""}
         <a href="${esc(config.footer?.ctaUrl || "#")}" target="_blank" rel="noreferrer">
           <img data-asset="footer" src="./assets/footer-light.svg" alt="Footer CTA" width="800" />
         </a>

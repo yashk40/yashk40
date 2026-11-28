@@ -628,20 +628,7 @@ export function renderStats(config, theme) {
     { label: "SHIP SCORE", value: String(stats.focusScore ?? "99%"), accent: theme.accents.slate }
   ];
 
-  const kpiW = 192;
-  const kpiGap = 16;
-  const kpiStartX = boxX + 22;
-  const kpiY = boxY + 56;
-
-  const kpiMarkup = kpis.map((kpi, idx) => {
-    const x = kpiStartX + idx * (kpiW + kpiGap);
-    return `
-      <polygon points="${chamferPoints(x, kpiY, kpiW, 76, 8)}" fill="${theme.kpiCardBg}" stroke="${theme.chipBorder}" stroke-width="1.5" />
-      <rect x="${x}" y="${kpiY}" width="${kpiW - 8}" height="5" fill="${kpi.accent}" />
-      <text x="${x + 14}" y="${kpiY + 42}" font-family="${FONT_SANS}" font-size="27" font-weight="900" fill="${theme.ink}">${esc(kpi.value)}</text>
-      <text x="${x + 14}" y="${kpiY + 62}" font-family="${FONT_MONO}" font-size="10.5" font-weight="800" fill="${theme.muted}">${esc(kpi.label)}</text>
-    `;
-  }).join("\n  ");
+  const kpiMarkup = renderKpiCards(kpis, { startX: boxX + 22, y: boxY + 56, w: 192, gap: 16, h: 76, theme });
 
   const barX = boxX + 22;
   const barY = boxY + 150;
@@ -808,6 +795,159 @@ export function renderFooter(config, theme) {
     style,
     body
   });
+}
+
+/**
+ * Generates the Production Showcase & Cloudflare GraphQL Analytics SVG ("04 // PRODUCTION") (880 x 380).
+ * Combines Edge Zone HTTP metrics + R2 bucket storage/operations + 14-day traffic bars.
+ */
+export function renderProduction(config, theme) {
+  const width = 880;
+  const height = 382;
+  const boxX = 6;
+  const boxY = 6;
+  const boxW = 860;
+  const boxH = 364;
+  const crimson = theme.crimson;
+
+  const prod = config.production || {};
+  const isLive = Boolean(prod.liveSynced);
+  const metrics = prod.metrics || {};
+  const r2 = prod.r2Metrics || {};
+  const r2Label = prod.r2Bucket || "imghosting";
+
+  const statusText = isLive ? "CF GRAPHQL • LIVE" : "CF GRAPHQL • AWAITING SYNC";
+  const statusPillW = measurePillWidth(statusText, { fontSize: 10, padX: 14, mono: true, bold: true, minWidth: 120 }) + 10;
+  const statusX = boxX + boxW - statusPillW - 18;
+
+  const domainTitle = truncateToWidth(prod.domain || "imghosting.in", 360, 22, { bold: true });
+  const tagline = truncateToWidth(
+    prod.tagline || "Production image hosting & CDN delivery powered by Cloudflare Edge & R2.",
+    680,
+    13
+  );
+
+  const edgeKpis = [
+    { label: "30D EDGE REQUESTS", value: String(metrics.requests30d ?? "--"), accent: crimson },
+    { label: "UNIQUE VISITORS", value: String(metrics.visitors30d ?? "--"), accent: theme.ink },
+    { label: "EDGE BANDWIDTH", value: String(metrics.bandwidth30d ?? "--"), accent: crimson },
+    { label: "CACHE HIT RATE", value: String(metrics.cacheHitRate ?? "--"), accent: theme.accents.slate }
+  ];
+  const edgeMarkup = renderKpiCards(edgeKpis, { startX: boxX + 22, y: boxY + 112, w: 192, gap: 16, h: 68, theme });
+
+  const r2Kpis = [
+    { label: `R2 OBJECTS (${r2Label.toUpperCase()})`, value: String(r2.objects ?? "--"), accent: theme.ink },
+    { label: "R2 STORAGE", value: String(r2.storage ?? "--"), accent: crimson },
+    { label: "30D R2 READS", value: String(r2.reads30d ?? "--"), accent: theme.ink },
+    { label: "30D R2 UPLOADS", value: String(r2.uploads30d ?? "--"), accent: crimson }
+  ];
+  const r2Markup = renderKpiCards(r2Kpis, { startX: boxX + 22, y: boxY + 206, w: 192, gap: 16, h: 68, theme });
+
+  // 14-day daily traffic bar graph
+  const chartX = boxX + 22;
+  const chartY = boxY + 286;
+  const chartW = 816;
+  const chartH = 64;
+  const daily = Array.isArray(prod.dailyRequests) && prod.dailyRequests.length > 0
+    ? prod.dailyRequests.slice(-14)
+    : [18, 24, 21, 30, 27, 36, 42, 38, 49, 45, 58, 52, 64, 61];
+  const maxReq = Math.max(1, ...daily);
+
+  const barCount = daily.length;
+  const barsAreaW = 792;
+  const barGap = 10;
+  const barW = Math.floor((barsAreaW - barGap * (barCount - 1)) / barCount);
+  const barsStartX = chartX + 12;
+  const baselineY = chartY + 56;
+  const maxBarH = 28;
+
+  const barsMarkup = daily.map((val, idx) => {
+    const h = Math.max(4, Math.round((Number(val) / maxReq) * maxBarH));
+    const x = barsStartX + idx * (barW + barGap);
+    const y = baselineY - h;
+    const isPeakOrLast = idx >= barCount - 3;
+    const fill = isPeakOrLast ? crimson : theme.ink;
+    const opacity = isLive ? (isPeakOrLast ? "1" : "0.78") : (isPeakOrLast ? "0.45" : "0.25");
+    const cls = idx === barCount - 1 ? ' class="latest-bar"' : "";
+    return `<rect${cls} x="${x}" y="${y}" width="${barW}" height="${h}" fill="${fill}" fill-opacity="${opacity}" />`;
+  }).join("\n    ");
+
+  const chartRightTag = isLive
+    ? `SYNCED ${prod.lastSynced || "LIVE"}`
+    : "ADD CF_API_TOKEN SECRET";
+
+  const style = `
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .cf-dot { animation: pulseLive 1.8s ease-in-out infinite; }
+    .latest-bar { animation: pulseLive 2.2s ease-in-out infinite; }
+  `;
+
+  const body = `
+  ${mangaPanel({
+    x: boxX,
+    y: boxY,
+    w: boxW,
+    h: boxH,
+    fill: theme.paper,
+    stroke: theme.border,
+    shadow: theme.shadow,
+    strokeWidth: 2.5,
+    shadowOffset: 5
+  })}
+  <rect x="${boxX}" y="${boxY}" width="${boxW}" height="40" fill="${theme.headerBg}" stroke="${theme.border}" stroke-width="2.5" />
+  <polygon points="${chamferPoints(boxX + 18, boxY + 10, 26, 20, 4)}" fill="${crimson}" />
+  <text x="${boxX + 31}" y="${boxY + 24}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#FFFFFF">04</text>
+  <text x="${boxX + 54}" y="${boxY + 25}" font-family="${FONT_MONO}" font-size="13" font-weight="900" fill="${theme.ink}">PRODUCTION // ${esc(String(prod.domain || "IMGHOSTING.IN").toUpperCase())}</text>
+
+  <!-- Right CF GraphQL status badge -->
+  <polygon points="${chamferPoints(statusX, boxY + 8, statusPillW, 24, 5)}" fill="${isLive ? crimson : theme.paper}" stroke="${isLive ? crimson : theme.chipBorder}" stroke-width="1.5" />
+  <circle class="cf-dot" cx="${statusX + 13}" cy="${boxY + 20}" r="3.5" fill="${isLive ? "#FFFFFF" : crimson}" />
+  <text x="${statusX + 23}" y="${boxY + 24}" font-family="${FONT_MONO}" font-size="10" font-weight="800" fill="${isLive ? "#FFFFFF" : theme.ink}">${esc(statusText)}</text>
+
+  <!-- Domain Title and CTA -->
+  <text x="${boxX + 22}" y="${boxY + 74}" font-family="${FONT_SANS}" font-size="22" font-weight="900" letter-spacing="-0.4" fill="${theme.ink}">${esc(domainTitle)}</text>
+  <text x="${boxX + 22}" y="${boxY + 96}" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="${theme.muted}">${esc(tagline)}</text>
+
+  <polygon points="${chamferPoints(boxX + boxW - 134, boxY + 56, 112, 30, 6)}" fill="${crimson}" />
+  <text x="${boxX + boxW - 78}" y="${boxY + 75}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="900" fill="#FFFFFF">VISIT SITE ↗</text>
+
+  ${edgeMarkup}
+
+  <!-- R2 Storage and Operations Row -->
+  <text x="${boxX + 22}" y="${boxY + 198}" font-family="${FONT_MONO}" font-size="10" font-weight="900" fill="${crimson}">R2 BUCKET // ${esc(r2Label.toUpperCase())}</text>
+  <line x1="${boxX + 188}" y1="${boxY + 195}" x2="${boxX + boxW - 22}" y2="${boxY + 195}" stroke="${theme.ink}" stroke-opacity="0.14" stroke-width="1" />
+  ${r2Markup}
+
+  <!-- 14-Day Cloudflare GraphQL Traffic Curve -->
+  <rect x="${chartX}" y="${chartY}" width="${chartW}" height="${chartH}" fill="${theme.surfaceAlt}" stroke="${theme.chipBorder}" stroke-width="1.5" />
+  <text x="${chartX + 12}" y="${chartY + 17}" font-family="${FONT_MONO}" font-size="10" font-weight="800" fill="${theme.ink}">14D EDGE TRAFFIC // CLOUDFLARE GRAPHQL</text>
+  <text x="${chartX + chartW - 12}" y="${chartY + 17}" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" font-weight="800" fill="${isLive ? crimson : theme.muted}">${esc(chartRightTag)}</text>
+  <line x1="${chartX + 12}" y1="${baselineY}" x2="${chartX + chartW - 12}" y2="${baselineY}" stroke="${theme.chipBorder}" stroke-width="1" />
+  ${barsMarkup}
+  `;
+
+  return svgDocument({
+    width,
+    height,
+    title: `${prod.domain || "Production"} Cloudflare Zone & R2 Analytics`,
+    style,
+    body
+  });
+}
+
+function renderKpiCards(kpis, { startX, y, w, gap, h, theme }) {
+  return kpis.map((kpi, idx) => {
+    const x = startX + idx * (w + gap);
+    return `
+      <polygon points="${chamferPoints(x, y, w, h, 8)}" fill="${theme.kpiCardBg}" stroke="${theme.chipBorder}" stroke-width="1.5" />
+      <rect x="${x}" y="${y}" width="${w - 8}" height="5" fill="${kpi.accent}" />
+      <text x="${x + 14}" y="${y + 40}" font-family="${FONT_SANS}" font-size="25" font-weight="900" fill="${theme.ink}">${esc(kpi.value)}</text>
+      <text x="${x + 14}" y="${y + 59}" font-family="${FONT_MONO}" font-size="10" font-weight="800" fill="${theme.muted}">${esc(kpi.label)}</text>
+    `;
+  }).join("\n  ");
 }
 
 function formatStat(num) {

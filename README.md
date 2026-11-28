@@ -5,7 +5,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=e5a94d2e" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=8d05f5d9" />
-  <img alt="YASH. — Neo-Brutalist GitHub Profile" src="./assets/hero-light.svg?v=8d05f5d9" width="780" />
+  <img alt="YASH. — Manga 2D GitHub Profile" src="./assets/hero-light.svg?v=8d05f5d9" width="780" />
 </picture>
 
 <p align="center">
@@ -37,10 +37,14 @@
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg?v=1ec333e2" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg?v=75a5fcce" />
-  <img alt="GitHub Telemetry &amp; Top Languages" src="./assets/stats-light.svg?v=75a5fcce" width="780" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg?v=55e20c43" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg?v=3886b289" />
+  <img alt="GitHub Telemetry &amp; Top Languages" src="./assets/stats-light.svg?v=3886b289" width="780" />
 </picture>
+
+<br/>
+
+<a href="https://imghosting.in"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/production-dark.svg?v=74a71c5f" /><source media="(prefers-color-scheme: light)" srcset="./assets/production-light.svg?v=9c2a668c" /><img alt="imghosting.in — Production Cloudflare Analytics" src="./assets/production-light.svg?v=9c2a668c" width="780" /></picture></a>
 
 <br/>
 

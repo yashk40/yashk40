@@ -36,6 +36,7 @@ function main() {
     "stack",
     "builds-header",
     "stats",
+    ...(config.production ? ["production"] : []),
     "footer",
     ...(config.socials || []).map((s) => `social-${s.id}`),
     ...(config.projects || []).map((_, idx) => `project-${idx + 1}`)
