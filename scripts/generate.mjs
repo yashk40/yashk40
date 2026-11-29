@@ -33,13 +33,37 @@ async function main() {
   }
 
   fs.mkdirSync(ASSETS_DIR, { recursive: true });
+
+  const hasLiveProduction = Boolean(config.production?.liveSynced);
+  const prodIsPlaceholder = !hasLiveProduction && String(config.production?.metrics?.requests30d ?? "--") === "--";
+  const preservedProduction = {};
+  if (config.production && prodIsPlaceholder) {
+    for (const mode of ["light", "dark"]) {
+      const filename = `production-${mode}.svg`;
+      const fullPath = path.join(ASSETS_DIR, filename);
+      if (fs.existsSync(fullPath)) {
+        const existingSvg = fs.readFileSync(fullPath, "utf8");
+        if (existingSvg.includes("CF GRAPHQL • LIVE")) {
+          preservedProduction[filename] = crypto.createHash("sha1").update(existingSvg).digest("hex").slice(0, 8);
+        }
+      }
+    }
+  }
+  const keepExistingProduction = Boolean(preservedProduction["production-light.svg"] && preservedProduction["production-dark.svg"]);
+  if (keepExistingProduction) {
+    console.log("[generate] Preserving existing live assets/production-{light,dark}.svg (live Cloudflare sync unavailable).");
+  }
+
   for (const existing of fs.readdirSync(ASSETS_DIR)) {
     if (existing.endsWith(".svg")) {
+      if (keepExistingProduction && (existing === "production-light.svg" || existing === "production-dark.svg")) {
+        continue;
+      }
       fs.unlinkSync(path.join(ASSETS_DIR, existing));
     }
   }
 
-  const generatedFiles = {};
+  const generatedFiles = { ...preservedProduction };
 
   for (const mode of ["light", "dark"]) {
     const theme = THEMES[mode];
@@ -47,7 +71,7 @@ async function main() {
     writeSvg(`stack-${mode}.svg`, renderStack(config, theme), generatedFiles);
     writeSvg(`builds-header-${mode}.svg`, renderBuildsHeader(config, theme), generatedFiles);
     writeSvg(`stats-${mode}.svg`, renderStats(config, theme), generatedFiles);
-    if (config.production) {
+    if (config.production && !keepExistingProduction) {
       writeSvg(`production-${mode}.svg`, renderProduction(config, theme), generatedFiles);
     }
     writeSvg(`footer-${mode}.svg`, renderFooter(config, theme), generatedFiles);

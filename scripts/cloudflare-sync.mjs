@@ -93,6 +93,25 @@ async function fetchZoneMetadata({ zoneId, domain, token }) {
   };
 }
 
+async function fetchAccountId(token) {
+  const res = await fetch("https://api.cloudflare.com/client/v4/accounts?per_page=5", {
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    }
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  return json?.result?.[0]?.id || null;
+}
+
+function logCfWarning(message) {
+  console.warn(`[cloudflare] ${message}`);
+  if (process.env.GITHUB_ACTIONS === "true") {
+    console.log(`::warning title=Cloudflare Analytics Sync::${message}`);
+  }
+}
+
 async function runGraphql(query, variables, token) {
   const res = await fetch(CF_GRAPHQL_URL, {
     method: "POST",
@@ -121,21 +140,37 @@ export async function syncWithCloudflare(config) {
 
   const token = process.env.CF_API_TOKEN?.trim();
   const configuredZoneId = process.env.CF_ZONE_ID?.trim() || production.zoneId?.trim();
-  let accountId = process.env.CF_ACCOUNT_ID?.trim() || null;
+  let accountId = process.env.CF_ACCOUNT_ID?.trim() || production.accountId?.trim() || null;
 
   if (!token) {
-    console.log("[cloudflare] Skipping live GraphQL fetch: set CF_API_TOKEN env/secret to enable.");
+    logCfWarning("Skipping live GraphQL fetch: CF_API_TOKEN env/secret is not set.");
     return config;
   }
 
   try {
-    const meta = await fetchZoneMetadata({
-      zoneId: configuredZoneId,
-      domain: production.domain,
-      token
-    });
-    const zoneId = meta.zoneId;
-    accountId = accountId || meta.accountId;
+    let zoneId = configuredZoneId || null;
+    try {
+      const meta = await fetchZoneMetadata({
+        zoneId: configuredZoneId,
+        domain: production.domain,
+        token
+      });
+      zoneId = meta.zoneId || zoneId;
+      accountId = accountId || meta.accountId;
+    } catch (metaErr) {
+      if (!zoneId) {
+        throw metaErr;
+      }
+      console.warn(`[cloudflare] Zone metadata lookup skipped (${metaErr.message}); using configured Zone ID.`);
+    }
+
+    if (!accountId && production.r2Bucket?.trim()) {
+      try {
+        accountId = await fetchAccountId(token);
+      } catch {
+        // Ignore account lookup failure; R2 query will skip cleanly if accountId stays null.
+      }
+    }
 
     if (!zoneId) {
       throw new Error(`Could not resolve Zone ID for ${production.domain}`);
@@ -236,7 +271,7 @@ export async function syncWithCloudflare(config) {
       }
     };
   } catch (err) {
-    console.warn(`[cloudflare] GraphQL fetch failed (${err.message}). Keeping configured values.`);
+    logCfWarning(`GraphQL fetch failed (${err.message}). Keeping existing values.`);
     return config;
   }
 }
