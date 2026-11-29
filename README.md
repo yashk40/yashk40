@@ -33,12 +33,12 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg?v=d9dcfdeb" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg?v=c299a0fd" />
-  <img alt="GitHub Telemetry &amp; Top Languages" src="./assets/stats-light.svg?v=c299a0fd" width="780" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg?v=55e20c43" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg?v=3886b289" />
+  <img alt="GitHub Telemetry &amp; Top Languages" src="./assets/stats-light.svg?v=3886b289" width="780" />
 </picture>
 
-<a href="https://imghosting.in"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/production-dark.svg?v=e71ed3c7" /><source media="(prefers-color-scheme: light)" srcset="./assets/production-light.svg?v=22a428db" /><img alt="imghosting.in — Production Cloudflare Analytics" src="./assets/production-light.svg?v=22a428db" width="780" /></picture></a>
+<a href="https://imghosting.in"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/production-dark.svg?v=5d562c01" /><source media="(prefers-color-scheme: light)" srcset="./assets/production-light.svg?v=03a2e370" /><img alt="imghosting.in — Production Cloudflare Analytics" src="./assets/production-light.svg?v=03a2e370" width="780" /></picture></a>
 
 <a href="https://yashhhh.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg?v=5593b274" /><source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg?v=54d10690" /><img alt="Get in Touch" src="./assets/footer-light.svg?v=54d10690" width="780" /></picture></a>
 
