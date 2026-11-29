@@ -1,14 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="206" height="50" viewBox="0 0 206 50" role="img" aria-label="NEURA CDN Link Button">
-  <title>NEURA CDN Link Button</title>
-  
-  
-  
-  <polygon points="7,7 191,7 200,16 200,45 16,45 7,36" fill="#232532" />
-  <polygon points="3,3 187,3 196,12 196,41 12,41 3,32" fill="#0D0E13" stroke="#E4E4E7" stroke-width="2" />
-  
-  <g transform="translate(16, 14)"><circle cx="8" cy="8" r="6" fill="none" stroke="#FF2A4B" stroke-width="2"/><path d="M2 8h12M8 2c2.2 2.2 2.2 9.8 0 12M8 2c-2.2 2.2-2.2 9.8 0 12" fill="none" stroke="#FF2A4B" stroke-width="1.8"/></g>
-  <text x="40" y="26" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="900" fill="#F4F4F5">NEURA CDN</text>
-  <text x="180" y="26" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#FF2A4B">↗</text>
-  
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="50" aria-label="NEURA CDN Link Button" role="img" viewBox="0 0 206 50"><title>NEURA CDN Link Button</title><polygon fill="#232532" points="7 7 191 7 200 16 200 45 16 45 7 36"/><polygon fill="#0D0E13" stroke="#E4E4E7" stroke-width="2" points="3 3 187 3 196 12 196 41 12 41 3 32"/><g transform="translate(16, 14)"><circle cx="8" cy="8" r="6" fill="none" stroke="#FF2A4B" stroke-width="2"/><path fill="none" stroke="#FF2A4B" stroke-width="1.8" d="M2 8h12M8 2c2.2 2.2 2.2 9.8 0 12M8 2c-2.2 2.2-2.2 9.8 0 12"/></g><text x="40" y="26" fill="#F4F4F5" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="900">NEURA CDN</text><text x="180" y="26" fill="#FF2A4B" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" text-anchor="end">↗</text></svg>
