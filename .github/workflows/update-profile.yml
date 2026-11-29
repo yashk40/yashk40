@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-profile-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   regenerate:
     runs-on: ubuntu-latest
@@ -37,5 +41,6 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore: refresh GitHub and Cloudflare analytics"
+            git pull --no-rebase --no-edit -X ours origin main
             git push
           fi
