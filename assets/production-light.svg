@@ -35,19 +35,19 @@
   
       <polygon points="28,118 212,118 220,126 220,186 36,186 28,178" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
       <rect x="28" y="118" width="184" height="5" fill="#E60023" />
-      <text x="42" y="158" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">71.1M</text>
+      <text x="42" y="158" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">70.5M</text>
       <text x="42" y="177" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="800" fill="#52525B">30D EDGE REQUESTS</text>
     
   
       <polygon points="236,118 420,118 428,126 428,186 244,186 236,178" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
       <rect x="236" y="118" width="184" height="5" fill="#09090B" />
-      <text x="250" y="158" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">20.9M</text>
+      <text x="250" y="158" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">20.6M</text>
       <text x="250" y="177" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="800" fill="#52525B">UNIQUE VISITORS</text>
     
   
       <polygon points="444,118 628,118 636,126 636,186 452,186 444,178" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
       <rect x="444" y="118" width="184" height="5" fill="#E60023" />
-      <text x="458" y="158" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">33.5 TB</text>
+      <text x="458" y="158" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">33 TB</text>
       <text x="458" y="177" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="800" fill="#52525B">EDGE BANDWIDTH</text>
     
   
@@ -63,46 +63,46 @@
   
       <polygon points="28,212 212,212 220,220 220,280 36,280 28,272" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
       <rect x="28" y="212" width="184" height="5" fill="#09090B" />
-      <text x="42" y="252" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">198.1K</text>
+      <text x="42" y="252" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">198.6K</text>
       <text x="42" y="271" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="800" fill="#52525B">R2 OBJECTS (IMGHOSTING)</text>
     
   
       <polygon points="236,212 420,212 428,220 428,280 244,280 236,272" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
       <rect x="236" y="212" width="184" height="5" fill="#E60023" />
-      <text x="250" y="252" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">117 GB</text>
+      <text x="250" y="252" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">118 GB</text>
       <text x="250" y="271" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="800" fill="#52525B">R2 STORAGE</text>
     
   
       <polygon points="444,212 628,212 636,220 636,280 452,280 444,272" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
       <rect x="444" y="212" width="184" height="5" fill="#09090B" />
-      <text x="458" y="252" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">538.1K</text>
+      <text x="458" y="252" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">537.5K</text>
       <text x="458" y="271" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="800" fill="#52525B">30D R2 READS</text>
     
   
       <polygon points="652,212 836,212 844,220 844,280 660,280 652,272" fill="#FAFAFA" stroke="#111111" stroke-width="1.5" />
       <rect x="652" y="212" width="184" height="5" fill="#E60023" />
-      <text x="666" y="252" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">22.7K</text>
+      <text x="666" y="252" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="900" fill="#09090B">21.4K</text>
       <text x="666" y="271" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="800" fill="#52525B">30D R2 UPLOADS</text>
     
 
   <!-- 14-Day Cloudflare GraphQL Traffic Curve -->
   <rect x="28" y="292" width="816" height="64" fill="#F4F4F5" stroke="#111111" stroke-width="1.5" />
   <text x="40" y="309" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="800" fill="#09090B">14D EDGE TRAFFIC // CLOUDFLARE GRAPHQL</text>
-  <text x="832" y="309" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="800" fill="#E60023">SYNCED 2026-11-30</text>
+  <text x="832" y="309" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="800" fill="#E60023">SYNCED 2026-12-01</text>
   <line x1="40" y1="348" x2="832" y2="348" stroke="#111111" stroke-width="1" />
-  <rect x="40" y="339" width="47" height="9" fill="#09090B" fill-opacity="0.78" />
-    <rect x="97" y="332" width="47" height="16" fill="#09090B" fill-opacity="0.78" />
+  <rect x="40" y="332" width="47" height="16" fill="#09090B" fill-opacity="0.78" />
+    <rect x="97" y="328" width="47" height="20" fill="#09090B" fill-opacity="0.78" />
     <rect x="154" y="328" width="47" height="20" fill="#09090B" fill-opacity="0.78" />
-    <rect x="211" y="328" width="47" height="20" fill="#09090B" fill-opacity="0.78" />
-    <rect x="268" y="327" width="47" height="21" fill="#09090B" fill-opacity="0.78" />
-    <rect x="325" y="320" width="47" height="28" fill="#09090B" fill-opacity="0.78" />
-    <rect x="382" y="328" width="47" height="20" fill="#09090B" fill-opacity="0.78" />
-    <rect x="439" y="327" width="47" height="21" fill="#09090B" fill-opacity="0.78" />
-    <rect x="496" y="332" width="47" height="16" fill="#09090B" fill-opacity="0.78" />
-    <rect x="553" y="323" width="47" height="25" fill="#09090B" fill-opacity="0.78" />
+    <rect x="211" y="327" width="47" height="21" fill="#09090B" fill-opacity="0.78" />
+    <rect x="268" y="320" width="47" height="28" fill="#09090B" fill-opacity="0.78" />
+    <rect x="325" y="328" width="47" height="20" fill="#09090B" fill-opacity="0.78" />
+    <rect x="382" y="327" width="47" height="21" fill="#09090B" fill-opacity="0.78" />
+    <rect x="439" y="332" width="47" height="16" fill="#09090B" fill-opacity="0.78" />
+    <rect x="496" y="323" width="47" height="25" fill="#09090B" fill-opacity="0.78" />
+    <rect x="553" y="327" width="47" height="21" fill="#09090B" fill-opacity="0.78" />
     <rect x="610" y="327" width="47" height="21" fill="#09090B" fill-opacity="0.78" />
-    <rect x="667" y="327" width="47" height="21" fill="#E60023" fill-opacity="1" />
-    <rect x="724" y="328" width="47" height="20" fill="#E60023" fill-opacity="1" />
-    <rect class="latest-bar" x="781" y="343" width="47" height="5" fill="#E60023" fill-opacity="1" />
+    <rect x="667" y="328" width="47" height="20" fill="#E60023" fill-opacity="1" />
+    <rect x="724" y="330" width="47" height="18" fill="#E60023" fill-opacity="1" />
+    <rect class="latest-bar" x="781" y="344" width="47" height="4" fill="#E60023" fill-opacity="1" />
   
 </svg>
