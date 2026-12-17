@@ -38,7 +38,7 @@
   <img alt="GitHub Telemetry &amp; Top Languages" src="./assets/stats-light.svg?v=661ad6e7" width="780" />
 </picture>
 
-<a href="https://imghosting.in"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/production-dark.svg?v=16c600cc" /><source media="(prefers-color-scheme: light)" srcset="./assets/production-light.svg?v=914de6de" /><img alt="imghosting.in — Production Cloudflare Analytics" src="./assets/production-light.svg?v=914de6de" width="780" /></picture></a>
+<a href="https://imghosting.in"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/production-dark.svg?v=9cd79d98" /><source media="(prefers-color-scheme: light)" srcset="./assets/production-light.svg?v=7385b6fe" /><img alt="imghosting.in — Production Cloudflare Analytics" src="./assets/production-light.svg?v=7385b6fe" width="780" /></picture></a>
 
 <a href="https://yashhhh.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg?v=5593b274" /><source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg?v=54d10690" /><img alt="Get in Touch" src="./assets/footer-light.svg?v=54d10690" width="780" /></picture></a>
 
