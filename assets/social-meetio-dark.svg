@@ -1,14 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="206" height="50" viewBox="0 0 206 50" role="img" aria-label="MEET.IO Link Button">
-  <title>MEET.IO Link Button</title>
-  
-  
-  
-  <polygon points="7,7 191,7 200,16 200,45 16,45 7,36" fill="#232532" />
-  <polygon points="3,3 187,3 196,12 196,41 12,41 3,32" fill="#0D0E13" stroke="#E4E4E7" stroke-width="2" />
-  
-  <g transform="translate(16, 14)"><path d="M9.5 1.5L3 9h5l-1.5 5.5L13 7H8l1.5-5.5z" fill="#FF2A4B" stroke="#FF2A4B" stroke-width="1" stroke-linejoin="miter"/></g>
-  <text x="40" y="26" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="900" fill="#F4F4F5">MEET.IO</text>
-  <text x="180" y="26" text-anchor="end" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" fill="#FF2A4B">↗</text>
-  
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="50" aria-label="MEET.IO Link Button" role="img" viewBox="0 0 206 50"><title>MEET.IO Link Button</title><polygon fill="#232532" points="7 7 191 7 200 16 200 45 16 45 7 36"/><polygon fill="#0D0E13" stroke="#E4E4E7" stroke-width="2" points="3 3 187 3 196 12 196 41 12 41 3 32"/><g><path fill="#FF2A4B" stroke="#FF2A4B" stroke-linejoin="miter" stroke-width="1" d="M9.5 1.5L3 9h5l-1.5 5.5L13 7H8l1.5-5.5z" transform="translate(16, 14)"/></g><text x="40" y="26" fill="#F4F4F5" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="900">MEET.IO</text><text x="180" y="26" fill="#FF2A4B" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" font-weight="900" text-anchor="end">↗</text></svg>
